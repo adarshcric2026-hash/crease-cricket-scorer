@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crease — Cricket Scorer</title>
+  
+  <style id="offline-theme-and-utils">
+    :root {
+      color-scheme: light dark;
+      --background: #f5f7f6;
+      --content: #f5f7f6;
+      --card: #ffffff;
+      --sidebar: #eef2f0;
+      --card-border: #e1e7e4;
+      --border: #d9e1dd;
+      --foreground: #12211b;
+      --muted-foreground: #55665f;
+      --placeholder: #83948d;
+      --code-foreground: #1d3229;
+      --primary: #156544;
+      --primary-foreground: #ffffff;
+      --secondary: #e7eeea;
+      --secondary-foreground: #162921;
+      --accent: #1b7a53;
+      --link: #0b63b8;
+      --success: #187a46;
+      --warning: #b36b00;
+      --error: #c62828;
+      --chart-1: #156544;
+      --chart-2: #0b63b8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0e1211;
+        --content: #0e1211;
+        --card: #161d1a;
+        --sidebar: #121815;
+        --card-border: #25312c;
+        --border: #293630;
+        --foreground: #edf3f0;
+        --muted-foreground: #96a8a0;
+        --placeholder: #6b7d75;
+        --code-foreground: #d7e3dd;
+        --primary: #2ca371;
+        --primary-foreground: #091711;
+        --secondary: #1f2a25;
+        --secondary-foreground: #e6efe9;
+        --accent: #38b581;
+        --link: #60a5fa;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #2ca371;
+        --chart-2: #60a5fa;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
+    html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; background: transparent; }
+    button { cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+
+    /* Display & Layout */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    /* Positioning */
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .pointer-events-none { pointer-events: none; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-auto { width: auto; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-11 { width: 2.75rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-13 { height: 3.25rem; }
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[28px\] { min-width: 28px; }
+    .min-w-\[130px\] { min-width: 130px; }
+    .min-w-\[150px\] { min-width: 150px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-h-80 { max-height: 20rem; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+
+    /* Spacing */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .ml-1\.5 { margin-left: 0.375rem; }
+
+    .p-0 { padding: 0; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-12 { padding-bottom: 3rem; }
+
+    /* Space & Divide */
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-\[var\(--border\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+
+    /* Colors */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .last\:border-b-0:last-child { border-bottom-width: 0; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Misc */
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .opacity-35 { opacity: 0.35; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.80; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); }
+    .shadow-md { box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
+    .shadow-xl { box-shadow: 0 20px 35px rgba(0,0,0,0.22); }
+
+    /* Interactive States */
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:opacity-95:hover { opacity: 0.95; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+
+    /* Responsive sm (>= 640px) */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:items-center { align-items: center; }
+      .sm\:max-w-md { max-width: 28rem; }
+      .sm\:h-14 { height: 3.5rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .sm\:rounded-2xl { border-radius: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    }
+  </style>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .btn-tap {
+      transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+    }
+    .btn-tap:active:not(:disabled) { transform: scale(0.96); }
+    .score-flash {
+      animation: scoreFlash 450ms ease;
+    }
+    @keyframes scoreFlash {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .fade-in {
+      animation: fadeIn 180ms ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .soft-badge-success {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .soft-badge-error {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 32%, transparent);
+    }
+    .soft-badge-warning {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 34%, transparent);
+    }
+    .soft-badge-link {
+      background: color-mix(in srgb, var(--link) 16%, transparent);
+      color: var(--link);
+      border: 1px solid color-mix(in srgb, var(--link) 32%, transparent);
+    }
+    .soft-badge-primary {
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .soft-surface {
+      background: color-mix(in srgb, var(--secondary) 55%, transparent);
+    }
+    .ball-dot {
+      background: color-mix(in srgb, var(--secondary) 80%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .ball-run {
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    .ball-four {
+      background: color-mix(in srgb, var(--link) 18%, transparent);
+      color: var(--link);
+      border: 1px solid color-mix(in srgb, var(--link) 42%, transparent);
+    }
+    .ball-six {
+      background: color-mix(in srgb, var(--success) 20%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
+    }
+    .ball-wicket {
+      background: color-mix(in srgb, var(--error) 20%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 48%, transparent);
+    }
+    .ball-extra {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 44%, transparent);
+    }
+    .leather-icon-bg {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+    }
+    .tennis-icon-bg {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+    }
+    .key-run {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+    .key-run:hover {
+      background: var(--secondary);
+      border-color: var(--muted-foreground);
+    }
+    .input-ctrl {
+      width: 100%;
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.625rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .input-ctrl::placeholder { color: var(--placeholder); }
+    .input-ctrl:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .modal-backdrop {
+      background: color-mix(in srgb, var(--background) 72%, transparent);
+      backdrop-filter: blur(4px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="max-w-3xl mx-auto px-3 sm:px-5 py-3 sm:py-5 pb-12"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'crease_cricket_scorer_state_v1';
+      const HISTORY_KEY = 'crease_cricket_scorer_history_v1';
+
+      const FORMAT_DEFAULTS = {
+        T20: { label: 'T20', desc: '20 ov · 1 inn', overs: 20, unlimited: false, freeHit: true },
+        ODI: { label: 'ODI', desc: '50 ov · 1 inn', overs: 50, unlimited: false, freeHit: true },
+        TEST: { label: 'Test', desc: 'Unlimited · 2 inn', overs: null, unlimited: true, freeHit: false },
+        CUSTOM: { label: 'Custom', desc: 'Any overs · 1 inn', overs: 10, unlimited: false, freeHit: true }
+      };
+
+      const OVER_PRESETS = [5, 6, 8, 10, 12, 15, 20, 21, 23, 25, 30, 50];
+
+      const DISMISSAL_TYPES = [
+        { id: 'bowled', label: 'Bowled' },
+        { id: 'caught', label: 'Caught' },
+        { id: 'lbw', label: 'LBW' },
+        { id: 'runout', label: 'Run Out' },
+        { id: 'stumped', label: 'Stumped' },
+        { id: 'hitwicket', label: 'Hit Wicket' },
+        { id: 'retired', label: 'Retired Hurt' }
+      ];
+
+      // Runtime State
+      let state = {
+        match: null,
+        undoStack: [],
+        activeTab: 'live', // 'live' | 'scorecard' | 'overs'
+        scorecardInnIdx: null,
+        extraMode: null, // null | 'wd' | 'nb' | 'b' | 'lb' | 'more'
+        nbBatRuns: 0,
+        lastFlashEvent: null,
+        draftSetup: defaultDraftSetup()
+      };
+
+      let historyList = [];
+      let modalState = null;
+
+      function defaultDraftSetup() {
+        return {
+          teamA: 'Mumbai Strikers',
+          teamB: 'Delhi Royals',
+          shortA: 'MUM',
+          shortB: 'DEL',
+          format: 'T20',
+          totalOvers: 20,
+          unlimitedOvers: false,
+          playersPerSide: 11,
+          ballType: 'leather', // 'leather' | 'tennis'
+          ballVariant: 'Red', // 'Red' | 'White' | 'Hard' | 'Soft'
+          tossWinner: 'A',
+          tossDecision: 'bat',
+          freeHitEnabled: true
+        };
+      }
+
+      // Utility helpers
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function autoShort(name) {
+        const clean = (name || '').trim().replace(/[^a-zA-Z0-9\s]/g, '');
+        if (!clean) return 'TM';
+        const parts = clean.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          return (parts[0][0] + parts[1].slice(0, 2)).toUpperCase();
+        }
+        return clean.slice(0, 3).toUpperCase();
+      }
+
+      function formatOvers(legalBalls) {
+        const o = Math.floor(legalBalls / 6);
+        const b = legalBalls % 6;
+        return `${o}.${b}`;
+      }
+
+      function formatOversShort(legalBalls) {
+        const o = Math.floor(legalBalls / 6);
+        const b = legalBalls % 6;
+        return b === 0 ? `${o}` : `${o}.${b}`;
+      }
+
+      function calcRR(runs, legalBalls) {
+        if (legalBalls <= 0) return '0.00';
+        return (runs / (legalBalls / 6)).toFixed(2);
+      }
+
+      function calcSR(runs, balls) {
+        if (balls <= 0) return '0.0';
+        return ((runs / balls) * 100).toFixed(1);
+      }
+
+      function teamName(match, key) {
+        return key === 'A' ? match.config.teamA : match.config.teamB;
+      }
+
+      function teamShort(match, key) {
+        return key === 'A' ? match.config.shortA : match.config.shortB;
+      }
+
+      function currentInnings(match = state.match) {
+        if (!match || !match.innings.length) return null;
+        return match.innings[match.currentInningsIndex] || match.innings[match.innings.length - 1];
+      }
+
+      function maxWickets(match = state.match) {
+        return Math.max(1, (match.config.playersPerSide || 11) - 1);
+      }
+
+      function showToast(msg, tone = 'default') {
+        const root = document.getElementById('toast-root');
+        if (!root) return;
+        const el = document.createElement('div');
+        const toneCls =
+          tone === 'success' ? 'soft-badge-success' :
+          tone === 'error' ? 'soft-badge-error' :
+          tone === 'warning' ? 'soft-badge-warning' :
+          tone === 'link' ? 'soft-badge-link' :
+          'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]';
+        el.className = `fade-in px-3.5 py-2 rounded-full text-xs font-medium shadow-md ${toneCls}`;
+        el.style.backdropFilter = 'blur(6px)';
+        el.textContent = msg;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 180ms ease';
+          setTimeout(() => el.remove(), 200);
+        }, 2100);
+      }
+
+      // Ball icons (minimal crisp SVG)
+      function ballIconSvg(type, size = 16) {
+        if (type === 'tennis') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M5.5 7.5c3 1.8 4.5 4.2 4.5 7.5s-1.5 5.2-4 6"></path>
+            <path d="M18.5 16.5c-3-1.8-4.5-4.2-4.5-7.5s1.5-5.2 4-6"></path>
+          </svg>`;
+        }
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M5.6 5.6L18.4 18.4"></path>
+          <path d="M8.5 4.8l1.2 1.2M12 8.3l1.2 1.2M15.5 11.8l1.2 1.2" stroke-dasharray="1 2"></path>
+          <path d="M4.8 8.5l1.2 1.2M8.3 12l1.2 1.2M11.8 15.5l1.2 1.2" stroke-dasharray="1 2"></path>
+        </svg>`;
+      }
+
+      function batIconSvg(size = 14) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 3.5l6 6-9.5 9.5a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8L14.5 3.5z"></path>
+          <path d="M17.5 6.5L21 3"></path>
+        </svg>`;
+      }
+
+      // Persistence
+      function saveState() {
+        try {
+          const payload = {
+            match: state.match,
+            undoStack: state.undoStack.slice(-40),
+            draftSetup: state.draftSetup,
+            activeTab: state.activeTab
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Ignore quota errors cleanly
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList.slice(0, 25)));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.draftSetup) state.draftSetup = { ...defaultDraftSetup(), ...parsed.draftSetup };
+              if (parsed.match) state.match = parsed.match;
+              if (Array.isArray(parsed.undoStack)) state.undoStack = parsed.undoStack;
+              if (parsed.activeTab) state.activeTab = parsed.activeTab;
+            }
+          }
+          const hRaw = localStorage.getItem(HISTORY_KEY);
+          if (hRaw) {
+            const hParsed = JSON.parse(hRaw);
+            if (Array.isArray(hParsed)) historyList = hParsed;
+          }
+        } catch (e) {}
+      }
+
+      function archiveMatchToHistory(match) {
+        if (!match || match.status !== 'completed') return;
+        const idx = historyList.findIndex(m => m.id === match.id);
+        const summary = {
+          id: match.id,
+          savedAt: new Date().toISOString(),
+          config: clone(match.config),
+          resultText: match.resultText,
+          innings: match.innings.map(inn => ({
+            battingTeam: inn.battingTeam,
+            runs: inn.runs,
+            wickets: inn.wickets,
+            legalBalls: inn.legalBalls,
+            declared: inn.declared
+          })),
+          snapshot: clone(match)
+        };
+        if (idx >= 0) historyList[idx] = summary;
+        else historyList.unshift(summary);
+        historyList = historyList.slice(0, 25);
+        saveHistory();
+      }
+
+      function pushUndo() {
+        if (!state.match) return;
+        state.undoStack.push(JSON.stringify(state.match));
+        if (state.undoStack.length > 150) state.undoStack.shift();
+      }
+
+      function performUndo() {
+        if (!state.undoStack.length) {
+          showToast('Nothing to undo', 'warning');
+          return;
+        }
+        const prev = state.undoStack.pop();
+        state.match = JSON.parse(prev);
+        state.extraMode = null;
+        modalState = null;
+        saveState();
+        render();
+        showToast('Last action undone');
+      }
+
+      // Match / Innings construction
+      function createInnings(number, battingTeam, bowlingTeam, maxOvers, target = null) {
+        return {
+          number,
+          battingTeam,
+          bowlingTeam,
+          maxOvers,
+          runs: 0,
+          wickets: 0,
+          legalBalls: 0,
+          target,
+          declared: false,
+          extras: { wd: 0, nb: 0, b: 0, lb: 0 },
+          batters: {},
+          bowlers: {},
+          strikerId: null,
+          nonStrikerId: null,
+          currentBowlerId: null,
+          lastBowlerId: null,
+          partnership: { runs: 0, balls: 0 },
+          fow: [],
+          overs: [],
+          currentOverBalls: [],
+          freeHit: false
+        };
+      }
+
+      function addOrGetRosterName(match, teamKey, name) {
+        const clean = (name || '').trim();
+        if (!clean) return;
+        if (!match.roster[teamKey]) match.roster[teamKey] = [];
+        const exists = match.roster[teamKey].some(n => n.toLowerCase() === clean.toLowerCase());
+        if (!exists) match.roster[teamKey].push(clean);
+      }
+
+      function addBatter(match, inn, name) {
+        const clean = (name || '').trim() || `Batter ${Object.keys(inn.batters).length + 1}`;
+        const id = `bat_${++match.playerSeq}`;
+        inn.batters[id] = {
+          id,
+          name: clean,
+          runs: 0,
+          balls: 0,
+          fours: 0,
+          sixes: 0,
+          out: false,
+          dismissalText: 'not out',
+          order: Object.keys(inn.batters).length + 1
+        };
+        addOrGetRosterName(match, inn.battingTeam, clean);
+        return id;
+      }
+
+      function getOrAddBowler(match, inn, name) {
+        const clean = (name || '').trim() || `Bowler ${Object.keys(inn.bowlers).length + 1}`;
+        const existing = Object.values(inn.bowlers).find(b => b.name.toLowerCase() === clean.toLowerCase());
+        if (existing) return existing.id;
+        const id = `bwl_${++match.playerSeq}`;
+        inn.bowlers[id] = {
+          id,
+          name: clean,
+          legalBalls: 0,
+          runs: 0,
+          wickets: 0,
+          maidens: 0,
+          wides: 0,
+          noBalls: 0,
+          currentOverRuns: 0,
+          order: Object.keys(inn.bowlers).length + 1
+        };
+        addOrGetRosterName(match, inn.bowlingTeam, clean);
+        return id;
+      }
+
+      function startNewMatchFromDraft() {
+        const d = state.draftSetup;
+        const teamA = (d.teamA || '').trim() || 'Team A';
+        const teamB = (d.teamB || '').trim() || 'Team B';
+        const shortA = (d.shortA || '').trim().toUpperCase() || autoShort(teamA);
+        const shortB = (d.shortB || '').trim().toUpperCase() || autoShort(teamB);
+        const isUnlimited = d.format === 'TEST' ? !!d.unlimitedOvers : false;
+        let totalOvers = isUnlimited ? null : parseInt(d.totalOvers, 10);
+        if (!isUnlimited && (isNaN(totalOvers) || totalOvers < 1 || totalOvers > 200)) {
+          showToast('Enter valid overs between 1 and 200', 'warning');
+          return;
+        }
+        let playersPerSide = parseInt(d.playersPerSide, 10);
+        if (isNaN(playersPerSide) || playersPerSide < 2 || playersPerSide > 11) {
+          playersPerSide = 11;
+        }
+
+        const firstBat = d.tossDecision === 'bat'
+          ? d.tossWinner
+          : (d.tossWinner === 'A' ? 'B' : 'A');
+        const firstBowl = firstBat === 'A' ? 'B' : 'A';
+
+        const match = {
+          id: uid('match'),
+          status: 'openers',
+          createdAt: new Date().toISOString(),
+          config: {
+            teamA, teamB, shortA, shortB,
+            format: d.format,
+            totalOvers,
+            playersPerSide,
+            ballType: d.ballType,
+            ballVariant: d.ballVariant,
+            tossWinner: d.tossWinner,
+            tossDecision: d.tossDecision,
+            freeHitEnabled: d.format === 'TEST' ? false : !!d.freeHitEnabled
+          },
+          innings: [createInnings(1, firstBat, firstBowl, totalOvers, null)],
+          currentInningsIndex: 0,
+          resultText: '',
+          roster: { A: [], B: [] },
+          playerSeq: 0
+        };
+
+        state.match = match;
+        state.undoStack = [];
+        state.activeTab = 'live';
+        state.extraMode = null;
+        state.scorecardInnIdx = 0;
+        saveState();
+        render();
+      }
+
+      function confirmOpeners(strikerName, nonStrikerName, bowlerName) {
+        const match = state.match;
+        const inn = currentInnings(match);
+        if (!inn) return;
+
+        const sName = (strikerName || '').trim() || 'Striker';
+        const nsName = (nonStrikerName || '').trim() || 'Non-Striker';
+        const bName = (bowlerName || '').trim() || 'Opening Bowler';
+
+        pushUndo();
+        inn.strikerId = addBatter(match, inn, sName);
+        inn.nonStrikerId = addBatter(match, inn, nsName);
+        inn.currentBowlerId = getOrAddBowler(match, inn, bName);
+        match.status = 'live';
+        state.activeTab = 'live';
+        state.extraMode = null;
+        saveState();
+        render();
+      }
+
+      // Scoring stats helpers for Test / multi-innings
+      function teamTotalRuns(match, teamKey) {
+        return match.innings
+          .filter(i => i.battingTeam === teamKey)
+          .reduce((acc, i) => acc + i.runs, 0);
+      }
+
+      function getTestLeadInfo(match) {
+        const inn = currentInnings(match);
+        if (!inn || match.config.format !== 'TEST') return null;
+        const batRuns = teamTotalRuns(match, inn.battingTeam);
+        const bowlRuns = teamTotalRuns(match, inn.bowlingTeam);
+        const diff = batRuns - bowlRuns;
+        return { batRuns, bowlRuns, diff };
+      }
+
+      function formatOverBallText(ball) {
+        if (ball.isWicket) {
+          if (ball.runs > 0) return `W+${ball.runs}`;
+          return 'W';
+        }
+        if (ball.extraType === 'wd') return ball.runs > 1 ? `Wd+${ball.runs - 1}` : 'Wd';
+        if (ball.extraType === 'nb') return ball.runs > 1 ? `Nb+${ball.runs - 1}` : 'Nb';
+        if (ball.extraType === 'b') return `B${ball.runs}`;
+        if (ball.extraType === 'lb') return `Lb${ball.runs}`;
+        return String(ball.runs);
+      }
+
+      function ensureActivePlayers() {
+        const match = state.match;
+        const inn = currentInnings(match);
+        if (!match || !inn || match.status !== 'live') return false;
+        if (!inn.strikerId || !inn.nonStrikerId) {
+          showToast('Add active batters first', 'warning');
+          return false;
+        }
+        if (!inn.currentBowlerId) {
+          openNextBowlerModal();
+          return false;
+        }
+        return true;
+      }
+
+      function finalizeOver(inn, bowler) {
+        const runsInOver = bowler.currentOverRuns;
+        if (runsInOver === 0) {
+          bowler.maidens += 1;
+        }
+        const wicketsInOver = inn.currentOverBalls.filter(b => b.isWicket).length;
+        const totalOverRuns = inn.currentOverBalls.reduce((s, b) => s + b.runs, 0);
+        inn.overs.push({
+          overNum: inn.overs.length + 1,
+          bowlerId: bowler.id,
+          bowlerName: bowler.name,
+          runs: totalOverRuns,
+          wickets: wicketsInOver,
+          maiden: runsInOver === 0,
+          balls: clone(inn.currentOverBalls)
+        });
+        inn.currentOverBalls = [];
+        bowler.currentOverRuns = 0;
+        inn.lastBowlerId = inn.currentBowlerId;
+        inn.currentBowlerId = null;
+
+        // Swap strike at end of over
+        const tmp = inn.strikerId;
+        inn.strikerId = inn.nonStrikerId;
+        inn.nonStrikerId = tmp;
+      }
+
+      function completeCurrentInningsOrMatch(reason = '') {
+        const match = state.match;
+        const inn = currentInnings(match);
+        const fmt = match.config.format;
+        const isTest = fmt === 'TEST';
+
+        // If bowler had partial over balls on innings end, archive currentOverBalls cleanly for Overs view
+        if (inn.currentOverBalls.length > 0 && (reason === 'allout' || reason === 'target' || reason === 'declared' || reason === 'manual')) {
+          const bowler = inn.bowlers[inn.currentBowlerId];
+          const wicketsInOver = inn.currentOverBalls.filter(b => b.isWicket).length;
+          const totalOverRuns = inn.currentOverBalls.reduce((s, b) => s + b.runs, 0);
+          inn.overs.push({
+            overNum: inn.overs.length + 1,
+            bowlerId: bowler ? bowler.id : '',
+            bowlerName: bowler ? bowler.name : 'Unknown',
+            runs: totalOverRuns,
+            wickets: wicketsInOver,
+            maiden: false,
+            incomplete: true,
+            balls: clone(inn.currentOverBalls)
+          });
+          inn.currentOverBalls = [];
+        }
+
+        if (!isTest) {
+          // Limited overs (T20, ODI, Custom)
+          if (match.currentInningsIndex === 0) {
+            match.status = 'innings_break';
+            return;
+          } else {
+            // Match complete
+            const inn1 = match.innings[0];
+            const inn2 = match.innings[1];
+            const t1 = teamName(match, inn1.battingTeam);
+            const t2 = teamName(match, inn2.battingTeam);
+            if (inn2.runs >= inn2.target) {
+              const wkLeft = maxWickets(match) - inn2.wickets;
+              const bLeft = inn2.maxOvers ? Math.max(0, inn2.maxOvers * 6 - inn2.legalBalls) : null;
+              match.resultText = `${t2} won by ${wkLeft} wicket${wkLeft === 1 ? '' : 's'}${bLeft !== null ? ` (${bLeft} ball${bLeft === 1 ? '' : 's'} left)` : ''}`;
+            } else if (inn2.runs === inn2.target - 1) {
+              match.resultText = `Match Tied (${inn1.runs} – ${inn2.runs})`;
+            } else {
+              const diff = inn1.runs - inn2.runs;
+              match.resultText = `${t1} won by ${diff} run${diff === 1 ? '' : 's'}`;
+            }
+            match.status = 'completed';
+            archiveMatchToHistory(match);
+            return;
+          }
+        }
+
+        // TEST MATCH (up to 4 innings)
+        const n = inn.number;
+        if (n === 1) {
+          match.status = 'innings_break';
+          return;
+        }
+        if (n === 2) {
+          match.status = 'innings_break';
+          return;
+        }
+        if (n === 3) {
+          const lead = teamTotalRuns(match, inn.battingTeam) - teamTotalRuns(match, inn.bowlingTeam);
+          if (lead < 0) {
+            // Innings victory!
+            const winner = teamName(match, inn.bowlingTeam);
+            match.resultText = `${winner} won by an innings and ${Math.abs(lead)} run${Math.abs(lead) === 1 ? '' : 's'}`;
+            match.status = 'completed';
+            archiveMatchToHistory(match);
+          } else {
+            match.status = 'innings_break';
+          }
+          return;
+        }
+        if (n === 4) {
+          const batTeam = teamName(match, inn.battingTeam);
+          const bowlTeam = teamName(match, inn.bowlingTeam);
+          if (inn.runs >= inn.target) {
+            const wkLeft = maxWickets(match) - inn.wickets;
+            match.resultText = `${batTeam} won by ${wkLeft} wicket${wkLeft === 1 ? '' : 's'}`;
+          } else if (inn.runs === inn.target - 1) {
+            match.resultText = `Test Match Tied`;
+          } else {
+            const diff = (inn.target - 1) - inn.runs;
+            match.resultText = `${bowlTeam} won by ${diff} run${diff === 1 ? '' : 's'}`;
+          }
+          match.status = 'completed';
+          archiveMatchToHistory(match);
+        }
+      }
+
+      function checkAutoInningsEnd() {
+        const match = state.match;
+        const inn = currentInnings(match);
+        if (!inn || match.status !== 'live') return false;
+
+        // Target chased in 2nd (limited) or 4th (Test) innings
+        if (inn.target !== null && inn.runs >= inn.target) {
+          completeCurrentInningsOrMatch('target');
+          return true;
+        }
+        // All out
+        if (inn.wickets >= maxWickets(match)) {
+          completeCurrentInningsOrMatch('allout');
+          return true;
+        }
+        // Overs limit reached
+        if (inn.maxOvers !== null && inn.legalBalls >= inn.maxOvers * 6) {
+          completeCurrentInningsOrMatch('overs');
+          return true;
+        }
+        return false;
+      }
+
+      function triggerFlash(tag) {
+        state.lastFlashEvent = { tag, ts: Date.now() };
+      }
+
+      function recordBall({ batRuns = 0, extraType = null, extraRuns = 0 }) {
+        if (!ensureActivePlayers()) return;
+        const match = state.match;
+        const inn = currentInnings(match);
+        const striker = inn.batters[inn.strikerId];
+        const bowler = inn.bowlers[inn.currentBowlerId];
+
+        pushUndo();
+        state.extraMode = null;
+
+        let isLegal = true;
+        let totalRuns = 0;
+        let bowlerRuns = 0;
+        let swapRuns = 0;
+
+        if (extraType === 'wd') {
+          isLegal = false;
+          totalRuns = 1 + extraRuns;
+          bowlerRuns = totalRuns;
+          inn.extras.wd += totalRuns;
+          bowler.wides += 1;
+          swapRuns = extraRuns;
+        } else if (extraType === 'nb') {
+          isLegal = false;
+          totalRuns = 1 + batRuns;
+          bowlerRuns = totalRuns;
+          inn.extras.nb += 1;
+          bowler.noBalls += 1;
+          striker.balls += 1;
+          striker.runs += batRuns;
+          if (batRuns === 4) striker.fours += 1;
+          if (batRuns === 6) striker.sixes += 1;
+          swapRuns = batRuns;
+          if (match.config.freeHitEnabled) inn.freeHit = true;
+        } else if (extraType === 'b') {
+          isLegal = true;
+          totalRuns = extraRuns;
+          bowlerRuns = 0;
+          inn.extras.b += extraRuns;
+          striker.balls += 1;
+          swapRuns = extraRuns;
+          inn.freeHit = false;
+        } else if (extraType === 'lb') {
+          isLegal = true;
+          totalRuns = extraRuns;
+          bowlerRuns = 0;
+          inn.extras.lb += extraRuns;
+          striker.balls += 1;
+          swapRuns = extraRuns;
+          inn.freeHit = false;
+        } else {
+          // Normal legal delivery
+          isLegal = true;
+          totalRuns = batRuns;
+          bowlerRuns = batRuns;
+          striker.runs += batRuns;
+          striker.balls += 1;
+          if (batRuns === 4) striker.fours += 1;
+          if (batRuns === 6) striker.sixes += 1;
+          swapRuns = batRuns;
+          inn.freeHit = false;
+        }
+
+        inn.runs += totalRuns;
+        bowler.runs += bowlerRuns;
+        bowler.currentOverRuns += bowlerRuns;
+        inn.partnership.runs += totalRuns;
+        if (isLegal) {
+          inn.legalBalls += 1;
+          bowler.legalBalls += 1;
+          inn.partnership.balls += 1;
+        }
+
+        const ballRec = {
+          runs: totalRuns,
+          batRuns,
+          extraType,
+          extraRuns,
+          legal: isLegal,
+          isWicket: false
+        };
+        ballRec.label = formatOverBallText(ballRec);
+        inn.currentOverBalls.push(ballRec);
+
+        if (batRuns === 4) {
+          triggerFlash('four');
+          showToast('FOUR! Boundary', 'link');
+        } else if (batRuns === 6) {
+          triggerFlash('six');
+          showToast('SIX! Maximum', 'success');
+        } else if (extraType === 'wd') {
+          showToast(`Wide (+${totalRuns})`, 'warning');
+        } else if (extraType === 'nb') {
+          showToast(`No Ball (+${totalRuns})${match.config.freeHitEnabled ? ' · Free Hit' : ''}`, 'warning');
+        }
+
+        // Rotate strike on odd running runs
+        if (swapRuns % 2 === 1) {
+          const tmp = inn.strikerId;
+          inn.strikerId = inn.nonStrikerId;
+          inn.nonStrikerId = tmp;
+        }
+
+        // Check end of over
+        const overCompleted = isLegal && inn.legalBalls > 0 && inn.legalBalls % 6 === 0;
+        if (overCompleted) {
+          finalizeOver(inn, bowler);
+        }
+
+        const ended = checkAutoInningsEnd();
+        saveState();
+        render();
+
+        if (!ended && overCompleted) {
+          openNextBowlerModal();
+        }
+      }
+
+      function recordWicket({ dismissalType, outBatterId, fielderName, nextBatterName, runsCompleted = 0, ballKind = 'legal' }) {
+        if (!ensureActivePlayers()) return;
+        const match = state.match;
+        const inn = currentInnings(match);
+        const outBatter = inn.batters[outBatterId];
+        const bowler = inn.bowlers[inn.currentBowlerId];
+        if (!outBatter || !bowler) return;
+
+        pushUndo();
+        state.extraMode = null;
+
+        const isRetired = dismissalType === 'retired';
+        const isLegal = ballKind === 'legal';
+        const isWide = ballKind === 'wd';
+        const isNoBall = ballKind === 'nb';
+
+        // Runs & extras
+        let totalRuns = runsCompleted;
+        let bowlerRuns = runsCompleted;
+        if (isWide) {
+          totalRuns += 1;
+          bowlerRuns = totalRuns;
+          inn.extras.wd += 1 + runsCompleted;
+          bowler.wides += 1;
+        } else if (isNoBall) {
+          totalRuns += 1;
+          bowlerRuns = totalRuns;
+          inn.extras.nb += 1;
+          bowler.noBalls += 1;
+        } else if (!isRetired) {
+          const striker = inn.batters[inn.strikerId];
+          striker.balls += 1;
+          if (runsCompleted > 0 && dismissalType === 'runout') {
+            striker.runs += runsCompleted;
+          }
+        }
+
+        inn.runs += totalRuns;
+        bowler.runs += bowlerRuns;
+        bowler.currentOverRuns += bowlerRuns;
+
+        if (isLegal && !isRetired) {
+          inn.legalBalls += 1;
+          bowler.legalBalls += 1;
+          inn.freeHit = false;
+        } else if (isNoBall && match.config.freeHitEnabled) {
+          inn.freeHit = true;
+        }
+
+        // Dismissal description
+        const fld = (fielderName || '').trim();
+        let dText = 'out';
+        if (dismissalType === 'bowled') dText = `b ${bowler.name}`;
+        else if (dismissalType === 'caught') dText = fld ? `c ${fld} b ${bowler.name}` : `c & b ${bowler.name}`;
+        else if (dismissalType === 'lbw') dText = `lbw b ${bowler.name}`;
+        else if (dismissalType === 'stumped') dText = fld ? `st ${fld} b ${bowler.name}` : `st b ${bowler.name}`;
+        else if (dismissalType === 'hitwicket') dText = `hit wkt b ${bowler.name}`;
+        else if (dismissalType === 'runout') dText = fld ? `run out (${fld})` : 'run out';
+        else if (dismissalType === 'retired') dText = 'retired hurt';
+
+        outBatter.out = true;
+        outBatter.dismissalText = dText;
+
+        if (!isRetired) {
+          inn.wickets += 1;
+          // Bowler gets credit except run out / retired
+          if (dismissalType !== 'runout') {
+            bowler.wickets += 1;
+          }
+          inn.fow.push({
+            wicket: inn.wickets,
+            runs: inn.runs,
+            oversText: formatOvers(inn.legalBalls),
+            batterName: outBatter.name
+          });
+        }
+
+        // Record ball in current over (unless pure retired hurt)
+        if (!isRetired) {
+          const ballRec = {
+            runs: totalRuns,
+            batRuns: 0,
+            extraType: isWide ? 'wd' : isNoBall ? 'nb' : null,
+            extraRuns: isWide || isNoBall ? totalRuns : 0,
+            legal: isLegal,
+            isWicket: true
+          };
+          ballRec.label = formatOverBallText(ballRec);
+          inn.currentOverBalls.push(ballRec);
+        }
+
+        // Reset partnership on dismissal
+        inn.partnership = { runs: 0, balls: 0 };
+
+        // Swap strike if odd runs completed before run out
+        if (runsCompleted % 2 === 1) {
+          const tmp = inn.strikerId;
+          inn.strikerId = inn.nonStrikerId;
+          inn.nonStrikerId = tmp;
+        }
+
+        const isAllOut = inn.wickets >= maxWickets(match);
+        if (!isAllOut) {
+          const newId = addBatter(match, inn, nextBatterName || `Batter ${Object.keys(inn.batters).length + 1}`);
+          if (inn.strikerId === outBatterId) inn.strikerId = newId;
+          else inn.nonStrikerId = newId;
+        } else {
+          if (inn.strikerId === outBatterId) inn.strikerId = null;
+          else inn.nonStrikerId = null;
+        }
+
+        const overCompleted = isLegal && !isRetired && inn.legalBalls > 0 && inn.legalBalls % 6 === 0;
+        if (overCompleted && !isAllOut) {
+          finalizeOver(inn, bowler);
+        }
+
+        triggerFlash('wicket');
+        showToast(isRetired ? `${outBatter.name} retired hurt` : `WICKET! ${outBatter.name} (${dText})`, 'error');
+
+        const ended = checkAutoInningsEnd();
+        modalState = null;
+        saveState();
+        render();
+
+        if (!ended && overCompleted) {
+          openNextBowlerModal();
+        }
+      }
+
+      function swapStrike() {
+        const inn = currentInnings();
+        if (!inn || !inn.strikerId || !inn.nonStrikerId) return;
+        pushUndo();
+        const tmp = inn.strikerId;
+        inn.strikerId = inn.nonStrikerId;
+        inn.nonStrikerId = tmp;
+        saveState();
+        render();
+        showToast('Strike swapped');
+      }
+
+      function startNextInnings(followOn = false) {
+        const match = state.match;
+        const prevInn = currentInnings(match);
+        if (!prevInn) return;
+
+        pushUndo();
+        const nextNum = prevInn.number + 1;
+        let batTeam, bowlTeam, target = null;
+
+        if (match.config.format !== 'TEST') {
+          batTeam = prevInn.bowlingTeam;
+          bowlTeam = prevInn.battingTeam;
+          target = prevInn.runs + 1;
+        } else {
+          // Test match
+          if (nextNum === 2) {
+            batTeam = prevInn.bowlingTeam;
+            bowlTeam = prevInn.battingTeam;
+          } else if (nextNum === 3) {
+            if (followOn) {
+              batTeam = prevInn.battingTeam;
+              bowlTeam = prevInn.bowlingTeam;
+            } else {
+              batTeam = prevInn.bowlingTeam;
+              bowlTeam = prevInn.battingTeam;
+            }
+          } else {
+            batTeam = prevInn.bowlingTeam;
+            bowlTeam = prevInn.battingTeam;
+            const bowlTot = teamTotalRuns(match, bowlTeam);
+            const batTot = teamTotalRuns(match, batTeam);
+            target = (bowlTot - batTot) + 1;
+          }
+        }
+
+        match.innings.push(createInnings(nextNum, batTeam, bowlTeam, match.config.totalOvers, target));
+        match.currentInningsIndex = match.innings.length - 1;
+        match.status = 'openers';
+        state.activeTab = 'live';
+        state.extraMode = null;
+        state.scorecardInnIdx = match.currentInningsIndex;
+        saveState();
+        render();
+      }
+
+      function manualEndInnings(isDeclare = false) {
+        const match = state.match;
+        const inn = currentInnings(match);
+        if (!inn) return;
+        pushUndo();
+        if (isDeclare) inn.declared = true;
+        completeCurrentInningsOrMatch(isDeclare ? 'declared' : 'manual');
+        modalState = null;
+        saveState();
+        render();
+        showToast(isDeclare ? 'Innings declared' : 'Innings ended');
+      }
+
+      function concludeTestDraw() {
+        const match = state.match;
+        if (!match) return;
+        pushUndo();
+        match.resultText = 'Match Drawn';
+        match.status = 'completed';
+        archiveMatchToHistory(match);
+        modalState = null;
+        saveState();
+        render();
+      }
+
+      // Compute top performers for completed match / innings summary
+      function getTopPerformers(match) {
+        const batMap = {};
+        const bwlMap = {};
+        match.innings.forEach(inn => {
+          Object.values(inn.batters).forEach(b => {
+            const key = `${inn.battingTeam}:${b.name.toLowerCase()}`;
+            if (!batMap[key]) batMap[key] = { name: b.name, team: teamShort(match, inn.battingTeam), runs: 0, balls: 0 };
+            batMap[key].runs += b.runs;
+            batMap[key].balls += b.balls;
+          });
+          Object.values(inn.bowlers).forEach(bw => {
+            const key = `${inn.bowlingTeam}:${bw.name.toLowerCase()}`;
+            if (!bwlMap[key]) bwlMap[key] = { name: bw.name, team: teamShort(match, inn.bowlingTeam), wickets: 0, runs: 0, legalBalls: 0 };
+            bwlMap[key].wickets += bw.wickets;
+            bwlMap[key].runs += bw.runs;
+            bwlMap[key].legalBalls += bw.legalBalls;
+          });
+        });
+        const bestBat = Object.values(batMap).sort((a, b) => b.runs - a.runs || a.balls - b.balls)[0] || null;
+        const bestBowl = Object.values(bwlMap).sort((a, b) => b.wickets - a.wickets || a.runs - b.runs)[0] || null;
+        return { bestBat, bestBowl };
+      }
+
+      // Generate shareable plain-text summary
+      function generateSummaryText(match) {
+        const c = match.config;
+        const lines = [];
+        lines.push(`${c.teamA} vs ${c.teamB}`);
+        lines.push(`${c.format}${c.totalOvers ? ` (${c.totalOvers} overs)` : ' (Unlimited overs)'} · ${c.ballType === 'leather' ? `${c.ballVariant} Leather Ball` : `${c.ballVariant} Tennis Ball`}`);
+        lines.push('─────────────────────');
+        match.innings.forEach(inn => {
+          const dec = inn.declared ? 'd' : '';
+          lines.push(`${teamName(match, inn.battingTeam)}: ${inn.runs}/${inn.wickets}${dec} (${formatOvers(inn.legalBalls)} ov)`);
+          const topBats = Object.values(inn.batters)
+            .sort((a, b) => b.runs - a.runs || a.balls - b.balls)
+            .slice(0, 3)
+            .filter(b => b.runs > 0 || b.balls > 0);
+          if (topBats.length) {
+            lines.push('  Bat: ' + topBats.map(b => `${b.name} ${b.runs}${b.out ? '' : '*'} (${b.balls})`).join(', '));
+          }
+          const topBwls = Object.values(inn.bowlers)
+            .sort((a, b) => b.wickets - a.wickets || a.runs - b.runs)
+            .slice(0, 2)
+            .filter(bw => bw.legalBalls > 0 || bw.runs > 0);
+          if (topBwls.length) {
+            lines.push('  Bowl: ' + topBwls.map(bw => `${bw.name} ${bw.wickets}/${bw.runs} (${formatOvers(bw.legalBalls)})`).join(', '));
+          }
+        });
+        if (match.resultText) {
+          lines.push('─────────────────────');
+          lines.push(`Result: ${match.resultText}`);
+        }
+        return lines.join('\n');
+      }
+
+      // Modals
+      function closeModal() {
+        modalState = null;
+        renderModal();
+      }
+
+      function openWicketModal() {
+        if (!ensureActivePlayers()) return;
+        const match = state.match;
+        const inn = currentInnings(match);
+        const isFreeHit = !!inn.freeHit;
+        modalState = {
+          type: 'wicket',
+          dismissalType: isFreeHit ? 'runout' : 'caught',
+          outBatterId: inn.strikerId,
+          fielderName: '',
+          nextBatterName: '',
+          runsCompleted: 0,
+          ballKind: 'legal'
+        };
+        renderModal();
+      }
+
+      function openNextBowlerModal() {
+        const inn = currentInnings();
+        if (!inn) return;
+        modalState = { type: 'next_bowler', name: '' };
+        renderModal();
+      }
+
+      function openEditNameModal(kind, id) {
+        const inn = currentInnings();
+        if (!inn) return;
+        const obj = kind === 'batter' ? inn.batters[id] : inn.bowlers[id];
+        if (!obj) return;
+        modalState = { type: 'edit_name', kind, id, name: obj.name };
+        renderModal();
+      }
+
+      function openShareModal() {
+        modalState = { type: 'share' };
+        renderModal();
+      }
+
+      function openHistoryModal() {
+        modalState = { type: 'history' };
+        renderModal();
+      }
+
+      function openMatchOptionsModal() {
+        modalState = { type: 'options' };
+        renderModal();
+      }
+
+      // Build unused batter suggestions from team roster
+      function getUnusedRoster(match, inn) {
+        const used = new Set(Object.values(inn.batters).map(b => b.name.toLowerCase()));
+        return (match.roster[inn.battingTeam] || []).filter(n => !used.has(n.toLowerCase()));
+      }
+
+      function getUnusedBowlerSuggestions(inn) {
+        return Object.values(inn.bowlers)
+          .filter(b => b.id !== inn.lastBowlerId)
+          .map(b => b.name);
+      }
+
+      // Render Functions
+      function render() {
+        const root = document.getElementById('app');
+        if (!root) return;
+
+        if (!state.match) {
+          root.innerHTML = renderHeaderMinimal() + renderSetupView();
+          bindSetupEvents();
+        } else if (state.match.status === 'openers') {
+          root.innerHTML = renderMatchHeader(state.match) + renderOpenersView(state.match);
+          bindMatchHeaderEvents();
+          bindOpenersEvents();
+        } else if (state.match.status === 'innings_break') {
+          root.innerHTML = renderMatchHeader(state.match) + renderInningsBreakView(state.match);
+          bindMatchHeaderEvents();
+          bindInningsBreakEvents();
+        } else if (state.match.status === 'completed') {
+          root.innerHTML = renderMatchHeader(state.match) + renderCompletedView(state.match);
+          bindMatchHeaderEvents();
+          bindCompletedEvents();
+        } else {
+          root.innerHTML = renderMatchHeader(state.match) + renderLiveShell(state.match);
+          bindMatchHeaderEvents();
+          bindLiveEvents();
+        }
+
+        renderModal();
+      }
+
+      function renderHeaderMinimal() {
+        return `
+          <header class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-[var(--border)]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+                ${ballIconSvg('leather', 19)}
+              </div>
+              <div class="min-w-0">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Crease Scorer</h1>
+                <p class="text-xs text-[var(--muted-foreground)] truncate">Custom matches · T20, ODI, Test &amp; manual overs</p>
+              </div>
+            </div>
+            <button id="btn-open-history" type="button" class="btn-tap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium flex items-center gap-1.5 shrink-0">
+              <span>Saved</span>
+              ${historyList.length ? `<span class="tabular px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] text-xs">${historyList.length}</span>` : ''}
+            </button>
+          </header>
+        `;
+      }
+
+      function renderSetupView() {
+        const d = state.draftSetup;
+        const isTest = d.format === 'TEST';
+        const ballVariants = d.ballType === 'leather' ? ['Red', 'White'] : ['Hard', 'Soft'];
+
+        return `
+          <main class="fade-in space-y-4">
+            <!-- Teams Card -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold tracking-tight">Teams</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">Enter team names</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                  <label for="inp-teamA" class="block text-xs font-medium text-[var(--muted-foreground)]">Team 1</label>
+                  <div class="flex gap-2">
+                    <input id="inp-teamA" type="text" class="input-ctrl" value="${esc(d.teamA)}" placeholder="e.g. Mumbai Strikers" maxlength="32" />
+                    <input id="inp-shortA" type="text" class="input-ctrl text-center font-semibold uppercase" style="width:74px" value="${esc(d.shortA)}" placeholder="MUM" maxlength="4" aria-label="Team 1 short code" />
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="inp-teamB" class="block text-xs font-medium text-[var(--muted-foreground)]">Team 2</label>
+                  <div class="flex gap-2">
+                    <input id="inp-teamB" type="text" class="input-ctrl" value="${esc(d.teamB)}" placeholder="e.g. Delhi Royals" maxlength="32" />
+                    <input id="inp-shortB" type="text" class="input-ctrl text-center font-semibold uppercase" style="width:74px" value="${esc(d.shortB)}" placeholder="DEL" maxlength="4" aria-label="Team 2 short code" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Format & Overs Card -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold tracking-tight">Match Format &amp; Overs</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">${isTest ? '4-innings red-ball rules' : '1 innings per team'}</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${Object.entries(FORMAT_DEFAULTS).map(([key, info]) => {
+                  const active = d.format === key;
+                  return `
+                    <button type="button" data-format="${key}" class="btn-tap text-left rounded-xl p-2.5 border ${active ? 'soft-badge-primary' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">
+                      <div class="text-sm font-bold">${info.label}</div>
+                      <div class="text-xs ${active ? 'text-[var(--foreground)] opacity-80' : 'text-[var(--muted-foreground)]'}">${info.desc}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Overs Control -->
+              <div class="space-y-2.5 pt-2 border-t border-[var(--border)]">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="inp-overs" class="text-xs font-medium text-[var(--muted-foreground)]">Overs per innings (enter any number)</label>
+                  ${isTest ? `
+                    <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer select-none">
+                      <input id="chk-unlimited" type="checkbox" class="accent-[var(--primary)] w-4 h-4" ${d.unlimitedOvers ? 'checked' : ''} />
+                      Unlimited overs
+                    </label>
+                  ` : ''}
+                </div>
+
+                ${(!isTest || !d.unlimitedOvers) ? `
+                  <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" id="btn-overs-dec" class="btn-tap w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold text-base" aria-label="Decrease overs">−</button>
+                      <input id="inp-overs" type="number" min="1" max="200" inputmode="numeric" class="input-ctrl tabular text-center font-bold text-base" style="width:84px" value="${d.totalOvers ?? 20}" />
+                      <button type="button" id="btn-overs-inc" class="btn-tap w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold text-base" aria-label="Increase overs">+</button>
+                    </div>
+                    <span id="overs-balls-count" class="text-xs text-[var(--muted-foreground)] tabular">${(d.totalOvers || 0) * 6} legal balls per innings</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${OVER_PRESETS.map(ov => {
+                      const active = Number(d.totalOvers) === ov;
+                      return `<button type="button" data-ov-preset="${ov}" class="btn-tap tabular px-2.5 py-1 rounded-lg text-xs font-medium border ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]'}">${ov}</button>`;
+                    }).join('')}
+                  </div>
+                ` : `
+                  <div class="rounded-xl p-2.5 soft-surface text-xs text-[var(--muted-foreground)]">
+                    Test match innings continue until all out or declared by the batting captain.
+                  </div>
+                `}
+              </div>
+
+              <!-- Players per side & Free hit -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inp-players" class="text-xs font-medium text-[var(--muted-foreground)]">Players per team</label>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="btn-pl-dec" class="btn-tap w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold">−</button>
+                    <input id="inp-players" type="number" min="2" max="11" class="input-ctrl tabular text-center font-semibold" style="width:58px; padding:0.35rem" value="${d.playersPerSide}" />
+                    <button type="button" id="btn-pl-inc" class="btn-tap w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold">+</button>
+                  </div>
+                </div>
+                ${!isTest ? `
+                  <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+                    <span class="text-xs font-medium text-[var(--muted-foreground)]">Free hit after No Ball</span>
+                    <input id="chk-freehit" type="checkbox" class="accent-[var(--primary)] w-4 h-4" ${d.freeHitEnabled ? 'checked' : ''} />
+                  </label>
+                ` : `
+                  <div class="text-xs text-[var(--muted-foreground)] flex items-center">Follow-on &amp; declare enabled</div>
+                `}
+              </div>
+            </section>
+
+            <!-- Match Ball & Toss -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+                <h2 class="text-sm font-semibold tracking-tight">Match Ball</h2>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-ball="leather" class="btn-tap flex items-center gap-2 rounded-xl p-2.5 border ${d.ballType === 'leather' ? 'soft-badge-error' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">
+                    <span class="w-7 h-7 rounded-full leather-icon-bg flex items-center justify-center shrink-0">${ballIconSvg('leather', 15)}</span>
+                    <span class="text-left">
+                      <span class="block text-xs font-bold leading-tight">Leather</span>
+                      <span class="block text-xs opacity-75 leading-tight">Season</span>
+                    </span>
+                  </button>
+                  <button type="button" data-ball="tennis" class="btn-tap flex items-center gap-2 rounded-xl p-2.5 border ${d.ballType === 'tennis' ? 'soft-badge-success' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">
+                    <span class="w-7 h-7 rounded-full tennis-icon-bg flex items-center justify-center shrink-0">${ballIconSvg('tennis', 15)}</span>
+                    <span class="text-left">
+                      <span class="block text-xs font-bold leading-tight">Tennis</span>
+                      <span class="block text-xs opacity-75 leading-tight">Tape / Turf</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-[var(--muted-foreground)]">Type:</span>
+                  ${ballVariants.map(v => `
+                    <button type="button" data-ball-var="${v}" class="btn-tap px-2.5 py-1 rounded-lg text-xs font-medium border ${d.ballVariant === v ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">${v}</button>
+                  `).join('')}
+                </div>
+              </section>
+
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+                <h2 class="text-sm font-semibold tracking-tight">Toss</h2>
+                <div class="space-y-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toss-win="A" class="btn-tap truncate px-2.5 py-2 rounded-xl text-xs font-semibold border ${d.tossWinner === 'A' ? 'soft-badge-primary' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">${esc(d.teamA || 'Team 1')}</button>
+                    <button type="button" data-toss-win="B" class="btn-tap truncate px-2.5 py-2 rounded-xl text-xs font-semibold border ${d.tossWinner === 'B' ? 'soft-badge-primary' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">${esc(d.teamB || 'Team 2')}</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toss-dec="bat" class="btn-tap px-2.5 py-1.5 rounded-xl text-xs font-medium border ${d.tossDecision === 'bat' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">Elected to Bat</button>
+                    <button type="button" data-toss-dec="bowl" class="btn-tap px-2.5 py-1.5 rounded-xl text-xs font-medium border ${d.tossDecision === 'bowl' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">Elected to Bowl</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- CTA -->
+            <button id="btn-start-match" type="button" class="btn-tap w-full py-3.5 px-5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm tracking-tight shadow-sm hover:opacity-95 flex items-center justify-center gap-2">
+              <span>Continue to Player Names</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </main>
+        `;
+      }
+
+      function renderMatchHeader(match) {
+        const c = match.config;
+        const ballCls = c.ballType === 'leather' ? 'soft-badge-error' : 'soft-badge-success';
+        const oversLabel = c.totalOvers ? `${c.totalOvers} ov` : 'Unlim';
+        return `
+          <header class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">${esc(c.shortA)} vs ${esc(c.shortB)}</h1>
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold soft-surface border border-[var(--border)]">${esc(c.format)} · ${oversLabel}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${ballCls}">
+                  ${ballIconSvg(c.ballType, 12)}
+                  <span>${esc(c.ballVariant)} ${c.ballType === 'leather' ? 'Leather' : 'Tennis'}</span>
+                </span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">
+                ${esc(teamName(match, c.tossWinner))} won toss &amp; chose to ${c.tossDecision}
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-share-open" type="button" class="btn-tap px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium" title="Share scorecard">Share</button>
+              <button id="btn-options-open" type="button" class="btn-tap px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium" title="Match menu">Menu</button>
+            </div>
+          </header>
+        `;
+      }
+
+      function renderOpenersView(match) {
+        const inn = currentInnings(match);
+        const batRoster = match.roster[inn.battingTeam] || [];
+        const bowlRoster = match.roster[inn.bowlingTeam] || [];
+        const ordinal = ['1st', '2nd', '3rd', '4th'][inn.number - 1] || `${inn.number}th`;
+
+        return `
+          <main class="fade-in max-w-lg mx-auto space-y-4 py-2">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${ordinal} Innings</span>
+                  ${inn.target ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold soft-badge-warning tabular">Target ${inn.target}</span>` : ''}
+                </div>
+                <h2 class="text-lg font-bold tracking-tight">Players on the Pitch</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  <strong class="text-[var(--foreground)]">${esc(teamName(match, inn.battingTeam))}</strong> batting ·
+                  <strong class="text-[var(--foreground)]">${esc(teamName(match, inn.bowlingTeam))}</strong> bowling
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="space-y-1">
+                  <label for="inp-striker" class="text-xs font-medium flex items-center gap-1.5">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md soft-badge-primary">${batIconSvg(12)}</span>
+                    <span>Batter on Strike <span class="text-[var(--muted-foreground)]">(Striker)</span></span>
+                  </label>
+                  <input id="inp-striker" type="text" class="input-ctrl" placeholder="Enter striker name" list="bat-roster-list" maxlength="28" autofocus />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="inp-nonstriker" class="text-xs font-medium flex items-center gap-1.5">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md soft-surface border border-[var(--border)] text-xs font-bold">2</span>
+                    <span>Non-Striker</span>
+                  </label>
+                  <input id="inp-nonstriker" type="text" class="input-ctrl" placeholder="Enter non-striker name" list="bat-roster-list" maxlength="28" />
+                </div>
+
+                <div class="space-y-1 pt-2 border-t border-[var(--border)]">
+                  <label for="inp-bowler" class="text-xs font-medium flex items-center gap-1.5">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md ${match.config.ballType === 'leather' ? 'soft-badge-error' : 'soft-badge-success'}">${ballIconSvg(match.config.ballType, 12)}</span>
+                    <span>Opening Bowler</span>
+                  </label>
+                  <input id="inp-bowler" type="text" class="input-ctrl" placeholder="Enter opening bowler name" list="bowl-roster-list" maxlength="28" />
+                </div>
+              </div>
+
+              <datalist id="bat-roster-list">
+                ${batRoster.map(n => `<option value="${esc(n)}"></option>`).join('')}
+              </datalist>
+              <datalist id="bowl-roster-list">
+                ${bowlRoster.map(n => `<option value="${esc(n)}"></option>`).join('')}
+              </datalist>
+
+              ${batRoster.length ? `
+                <div class="space-y-1.5 pt-1">
+                  <div class="text-xs text-[var(--muted-foreground)]">Quick-pick from ${esc(teamShort(match, inn.battingTeam))} squad:</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${batRoster.map(n => `<button type="button" data-quick-bat="${esc(n)}" class="btn-tap px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">${esc(n)}</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="flex gap-2 pt-2">
+                ${match.currentInningsIndex === 0 ? `<button id="btn-back-setup" type="button" class="btn-tap px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">Edit Match</button>` : ''}
+                <button id="btn-confirm-openers" type="button" class="btn-tap flex-1 py-3 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm hover:opacity-95">
+                  Start Innings →
+                </button>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] text-center">You can edit any player name anytime during the match.</p>
+            </div>
+          </main>
+        `;
+      }
+
+      function renderLiveShell(match) {
+        const inn = currentInnings(match);
+        const flashCls = state.lastFlashEvent && (Date.now() - state.lastFlashEvent.ts < 500) ? 'score-flash' : '';
+        const ordinal = ['1st', '2nd', '3rd', '4th'][inn.number - 1] || `${inn.number}th`;
+
+        // Chase or Test context line
+        let contextHtml = '';
+        if (inn.target !== null) {
+          const needed = Math.max(0, inn.target - inn.runs);
+          const ballsLeft = inn.maxOvers !== null ? Math.max(0, inn.maxOvers * 6 - inn.legalBalls) : null;
+          const rrr = (ballsLeft !== null && ballsLeft > 0) ? (needed / (ballsLeft / 6)).toFixed(2) : '—';
+          contextHtml = `
+            <div class="mt-2 pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold">Target <span class="tabular">${inn.target}</span></span>
+              <span class="tabular text-[var(--foreground)]">
+                Need <strong>${needed}</strong>${ballsLeft !== null ? ` off <strong>${ballsLeft}</strong> ball${ballsLeft === 1 ? '' : 's'}` : ''}
+              </span>
+              ${ballsLeft !== null ? `<span class="text-[var(--muted-foreground)] tabular">RRR <strong class="text-[var(--foreground)]">${rrr}</strong></span>` : ''}
+            </div>
+          `;
+        } else if (match.config.format === 'TEST' && inn.number >= 2) {
+          const lead = getTestLeadInfo(match);
+          if (lead) {
+            const label = lead.diff > 0
+              ? `${teamShort(match, inn.battingTeam)} lead by ${lead.diff} runs`
+              : lead.diff < 0
+              ? `${teamShort(match, inn.battingTeam)} trail by ${Math.abs(lead.diff)} runs`
+              : 'Scores level';
+            contextHtml = `
+              <div class="mt-2 pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold">${label}</span>
+                <span class="text-[var(--muted-foreground)] tabular">${teamShort(match, inn.bowlingTeam)} ${lead.bowlRuns} · ${teamShort(match, inn.battingTeam)} ${lead.batRuns}</span>
+              </div>
+            `;
+          }
+        } else if (match.currentInningsIndex > 0) {
+          const p = match.innings[match.currentInningsIndex - 1];
+          contextHtml = `
+            <div class="mt-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] tabular">
+              ${esc(teamShort(match, p.battingTeam))} ${p.runs}/${p.wickets} (${formatOvers(p.legalBalls)} ov)
+            </div>
+          `;
+        }
+
+        const totalExtras = inn.extras.wd + inn.extras.nb + inn.extras.b + inn.extras.lb;
+
+        return `
+          <main class="space-y-3">
+            <!-- Hero Scoreboard -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">${esc(teamName(match, inn.battingTeam))}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">· ${ordinal} inn</span>
+                    ${inn.freeHit ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold soft-badge-warning">FREE HIT</span>` : ''}
+                  </div>
+                  <div class="flex items-baseline gap-2.5 mt-0.5">
+                    <span class="text-3xl sm:text-4xl font-extrabold tabular tracking-tight ${flashCls}">${inn.runs}/${inn.wickets}</span>
+                    <span class="text-sm sm:text-base font-medium text-[var(--muted-foreground)] tabular">
+                      (${formatOvers(inn.legalBalls)}${inn.maxOvers ? ` / ${inn.maxOvers}` : ''} ov)
+                    </span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 space-y-0.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">CRR</div>
+                  <div class="text-lg font-bold tabular leading-tight">${calcRR(inn.runs, inn.legalBalls)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular">Ext ${totalExtras}</div>
+                </div>
+              </div>
+              ${contextHtml}
+            </section>
+
+            <!-- Navigation Tabs -->
+            <div class="flex items-center justify-between gap-2">
+              <nav class="inline-flex p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] gap-1 overflow-x-auto no-scrollbar" aria-label="Match views">
+                ${[
+                  { id: 'live', label: 'Score' },
+                  { id: 'scorecard', label: 'Scorecard' },
+                  { id: 'overs', label: `Overs (${inn.overs.length + (inn.currentOverBalls.length ? 1 : 0)})` }
+                ].map(t => `
+                  <button type="button" data-tab="${t.id}" class="btn-tap px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${state.activeTab === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${t.label}</button>
+                `).join('')}
+              </nav>
+              <button id="btn-undo-top" type="button" class="btn-tap px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold disabled:opacity-40" ${state.undoStack.length ? '' : 'disabled'}>
+                ↩ Undo
+              </button>
+            </div>
+
+            ${state.activeTab === 'live' ? renderLiveTab(match, inn) : ''}
+            ${state.activeTab === 'scorecard' ? renderScorecardTab(match) : ''}
+            ${state.activeTab === 'overs' ? renderOversTab(match) : ''}
+          </main>
+        `;
+      }
+
+      function renderLiveTab(match, inn) {
+        const striker = inn.batters[inn.strikerId];
+        const nonStriker = inn.batters[inn.nonStrikerId];
+        const bowler = inn.bowlers[inn.currentBowlerId];
+
+        const batterRow = (b, isStriker) => {
+          if (!b) return `<div class="py-2 text-xs text-[var(--muted-foreground)]">No batter</div>`;
+          return `
+            <div class="flex items-center justify-between gap-2 py-2 ${isStriker ? 'bg-[var(--background)] px-2.5 rounded-xl border border-[var(--border)]' : 'px-2.5'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="shrink-0 w-4 flex justify-center text-[var(--primary)]">${isStriker ? batIconSvg(13) : ''}</span>
+                <button type="button" data-edit-batter="${b.id}" class="font-semibold text-sm truncate hover:underline text-left" title="Tap to edit name">
+                  ${esc(b.name)}${isStriker ? '*' : ''}
+                </button>
+              </div>
+              <div class="flex items-center gap-3 tabular text-xs shrink-0">
+                <span class="text-sm font-bold text-[var(--foreground)]">${b.runs}<span class="font-normal text-[var(--muted-foreground)] text-xs"> (${b.balls})</span></span>
+                <span class="hidden sm:inline text-[var(--muted-foreground)] w-10 text-right">${b.fours}×4</span>
+                <span class="hidden sm:inline text-[var(--muted-foreground)] w-10 text-right">${b.sixes}×6</span>
+                <span class="text-[var(--muted-foreground)] w-11 text-right">${calcSR(b.runs, b.balls)}</span>
+              </div>
+            </div>
+          `;
+        };
+
+        const ballClass = (ball) => {
+          if (ball.isWicket) return 'ball-wicket';
+          if (ball.extraType) return 'ball-extra';
+          if (ball.runs === 6) return 'ball-six';
+          if (ball.runs === 4) return 'ball-four';
+          if (ball.runs === 0) return 'ball-dot';
+          return 'ball-run';
+        };
+
+        // Extra sub-panel
+        let extraDrawer = '';
+        if (state.extraMode === 'wd') {
+          extraDrawer = `
+            <div class="fade-in rounded-xl p-2.5 soft-surface border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Wide Ball — select extra runs</span>
+                <button type="button" data-extra-cancel class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Cancel</button>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${[0, 1, 2, 3, 4].map(r => `
+                  <button type="button" data-rec-wd="${r}" class="btn-tap py-2 rounded-lg ball-extra text-xs font-bold tabular">Wd${r ? `+${r}` : ''}<span class="block font-normal opacity-80">${1 + r}</span></button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (state.extraMode === 'nb') {
+          extraDrawer = `
+            <div class="fade-in rounded-xl p-2.5 soft-surface border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">No Ball — runs scored off bat</span>
+                <button type="button" data-extra-cancel class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Cancel</button>
+              </div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${[0, 1, 2, 3, 4, 6].map(r => `
+                  <button type="button" data-rec-nb="${r}" class="btn-tap py-2 rounded-lg ball-extra text-xs font-bold tabular">Nb${r ? `+${r}` : ''}<span class="block font-normal opacity-80">${1 + r}</span></button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (state.extraMode === 'b' || state.extraMode === 'lb') {
+          const isB = state.extraMode === 'b';
+          extraDrawer = `
+            <div class="fade-in rounded-xl p-2.5 soft-surface border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">${isB ? 'Bye' : 'Leg Bye'} — select runs</span>
+                <button type="button" data-extra-cancel class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Cancel</button>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${[1, 2, 3, 4, 5].map(r => `
+                  <button type="button" data-rec-bye="${r}" data-bye-kind="${state.extraMode}" class="btn-tap py-2 rounded-lg ball-extra text-xs font-bold tabular">${isB ? 'B' : 'LB'} ${r}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="fade-in space-y-3">
+            <!-- Active Crease Card -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-2.5">
+                <span>Batting (tap name to edit)</span>
+                <div class="flex items-center gap-3 tabular">
+                  <span class="w-auto">R (B)</span>
+                  <span class="hidden sm:inline w-10 text-right">4s</span>
+                  <span class="hidden sm:inline w-10 text-right">6s</span>
+                  <span class="w-11 text-right">SR</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                ${batterRow(striker, true)}
+                ${batterRow(nonStriker, false)}
+              </div>
+
+              <div class="pt-2 mt-1 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full shrink-0 ${match.config.ballType === 'leather' ? 'leather-icon-bg' : 'tennis-icon-bg'}">
+                    ${ballIconSvg(match.config.ballType, 13)}
+                  </span>
+                  ${bowler ? `
+                    <button type="button" data-edit-bowler="${bowler.id}" class="text-xs sm:text-sm font-semibold truncate hover:underline text-left" title="Tap to edit bowler name">${esc(bowler.name)}</button>
+                    <span class="text-xs text-[var(--muted-foreground)] tabular shrink-0">${formatOvers(bowler.legalBalls)}-${bowler.maidens}-${bowler.runs}-${bowler.wickets}</span>
+                    <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] tabular">(${calcRR(bowler.runs, bowler.legalBalls)})</span>
+                  ` : `
+                    <button id="btn-pick-bowler-inline" type="button" class="text-xs font-semibold text-[var(--link)] hover:underline">Select next bowler →</button>
+                  `}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular">
+                  P'ship <strong class="text-[var(--foreground)]">${inn.partnership.runs}</strong> (${inn.partnership.balls})
+                </div>
+              </div>
+            </section>
+
+            <!-- This Over Strip -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap min-w-0">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">Over ${inn.overs.length + 1}:</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${inn.currentOverBalls.length
+                    ? inn.currentOverBalls.map(b => `<span class="inline-flex items-center justify-center min-w-[28px] h-7 px-1.5 rounded-full text-xs font-bold tabular ${ballClass(b)}">${esc(b.label)}</span>`).join('')
+                    : `<span class="text-xs text-[var(--muted-foreground)]">Waiting for first ball</span>`
+                  }
+                </div>
+              </div>
+              <button id="btn-change-bowler" type="button" class="btn-tap text-xs font-medium text-[var(--link)] hover:underline shrink-0">Change bowler</button>
+            </section>
+
+            <!-- Scoring Keypad -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-2.5">
+              ${extraDrawer}
+
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-run="0" class="btn-tap key-run h-13 sm:h-14 py-3 rounded-xl font-bold text-lg tabular">0</button>
+                <button type="button" data-run="1" class="btn-tap key-run h-13 sm:h-14 py-3 rounded-xl font-bold text-lg tabular">1</button>
+                <button type="button" data-run="2" class="btn-tap key-run h-13 sm:h-14 py-3 rounded-xl font-bold text-lg tabular">2</button>
+                <button type="button" data-run="3" class="btn-tap key-run h-13 sm:h-14 py-3 rounded-xl font-bold text-lg tabular">3</button>
+
+                <button type="button" data-run="4" class="btn-tap h-13 sm:h-14 py-3 rounded-xl font-extrabold text-lg tabular ball-four">4</button>
+                <button type="button" data-run="6" class="btn-tap h-13 sm:h-14 py-3 rounded-xl font-extrabold text-lg tabular ball-six">6</button>
+                <button type="button" data-run="5" class="btn-tap key-run h-13 sm:h-14 py-3 rounded-xl font-bold text-lg tabular">5</button>
+                <button type="button" id="btn-wicket" class="btn-tap h-13 sm:h-14 py-3 rounded-xl font-extrabold text-sm sm:text-base ball-wicket">OUT</button>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-extra="wd" class="btn-tap py-2.5 rounded-xl text-xs font-bold border ${state.extraMode === 'wd' ? 'soft-badge-warning' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">WD</button>
+                <button type="button" data-extra="nb" class="btn-tap py-2.5 rounded-xl text-xs font-bold border ${state.extraMode === 'nb' ? 'soft-badge-warning' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">NB</button>
+                <button type="button" data-extra="b" class="btn-tap py-2.5 rounded-xl text-xs font-bold border ${state.extraMode === 'b' ? 'soft-badge-warning' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">BYE</button>
+                <button type="button" data-extra="lb" class="btn-tap py-2.5 rounded-xl text-xs font-bold border ${state.extraMode === 'lb' ? 'soft-badge-warning' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">LB</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="btn-swap-strike" type="button" class="btn-tap flex-1 py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">⇄ Swap Strike</button>
+                ${match.config.format === 'TEST' ? `<button id="btn-declare-inn" type="button" class="btn-tap py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">Declare</button>` : ''}
+                <button id="btn-end-inn" type="button" class="btn-tap py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">End Innings</button>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderScorecardTab(match) {
+        const idx = state.scorecardInnIdx !== null && match.innings[state.scorecardInnIdx]
+          ? state.scorecardInnIdx
+          : match.currentInningsIndex;
+        const inn = match.innings[idx];
+        const batters = Object.values(inn.batters).sort((a, b) => a.order - b.order);
+        const bowlers = Object.values(inn.bowlers).sort((a, b) => a.order - b.order);
+        const totalExt = inn.extras.wd + inn.extras.nb + inn.extras.b + inn.extras.lb;
+
+        return `
+          <div class="fade-in space-y-3">
+            ${match.innings.length > 1 ? `
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                ${match.innings.map((item, i) => `
+                  <button type="button" data-sc-inn="${i}" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border ${i === idx ? 'soft-badge-primary' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+                    ${esc(teamShort(match, item.battingTeam))} ${item.runs}/${item.wickets}${item.declared ? 'd' : ''}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <!-- Batting Table -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">${esc(teamName(match, inn.battingTeam))} Batting</h3>
+                <span class="text-xs font-bold tabular">${inn.runs}/${inn.wickets}${inn.declared ? 'd' : ''} (${formatOvers(inn.legalBalls)} ov)</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="text-left font-medium py-2 px-4">Batter</th>
+                      <th class="text-right font-medium py-2 px-2">R</th>
+                      <th class="text-right font-medium py-2 px-2">B</th>
+                      <th class="text-right font-medium py-2 px-2">4s</th>
+                      <th class="text-right font-medium py-2 px-2">6s</th>
+                      <th class="text-right font-medium py-2 px-4">SR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${batters.length ? batters.map(b => {
+                      const onCrease = b.id === inn.strikerId || b.id === inn.nonStrikerId;
+                      return `
+                        <tr class="border-b border-[var(--border)] last:border-b-0 ${onCrease ? 'soft-surface' : ''}">
+                          <td class="py-2.5 px-4 min-w-[150px]">
+                            <button type="button" data-edit-batter="${b.id}" class="font-semibold text-[var(--foreground)] hover:underline text-left">
+                              ${esc(b.name)}${b.id === inn.strikerId ? '*' : ''}
+                            </button>
+                            <div class="text-xs text-[var(--muted-foreground)]">${esc(b.dismissalText)}</div>
+                          </td>
+                          <td class="text-right py-2.5 px-2 font-bold tabular text-sm">${b.runs}</td>
+                          <td class="text-right py-2.5 px-2 tabular text-[var(--muted-foreground)]">${b.balls}</td>
+                          <td class="text-right py-2.5 px-2 tabular text-[var(--muted-foreground)]">${b.fours}</td>
+                          <td class="text-right py-2.5 px-2 tabular text-[var(--muted-foreground)]">${b.sixes}</td>
+                          <td class="text-right py-2.5 px-4 tabular text-[var(--muted-foreground)]">${calcSR(b.runs, b.balls)}</td>
+                        </tr>
+                      `;
+                    }).join('') : `<tr><td colspan="6" class="py-5 text-center text-[var(--muted-foreground)]">No batters yet</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+              <div class="px-4 py-2.5 border-t border-[var(--border)] flex flex-wrap justify-between gap-2 text-xs">
+                <span class="text-[var(--muted-foreground)]">Extras: <strong class="text-[var(--foreground)] tabular">${totalExt}</strong> (b ${inn.extras.b}, lb ${inn.extras.lb}, w ${inn.extras.wd}, nb ${inn.extras.nb})</span>
+                <span class="font-bold tabular">Total ${inn.runs}/${inn.wickets} · RR ${calcRR(inn.runs, inn.legalBalls)}</span>
+              </div>
+            </section>
+
+            <!-- Fall of Wickets -->
+            ${inn.fow.length ? `
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Fall of Wickets</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${inn.fow.map(f => `
+                    <span class="px-2.5 py-1 rounded-lg soft-surface border border-[var(--border)] text-xs tabular">
+                      <strong>${f.wicket}-${f.runs}</strong> ${esc(f.batterName)} (${f.oversText})
+                    </span>
+                  `).join('')}
+                </div>
+              </section>
+            ` : ''}
+
+            <!-- Bowling Table -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-[var(--border)]">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">${esc(teamName(match, inn.bowlingTeam))} Bowling</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="text-left font-medium py-2 px-4">Bowler</th>
+                      <th class="text-right font-medium py-2 px-2">O</th>
+                      <th class="text-right font-medium py-2 px-2">M</th>
+                      <th class="text-right font-medium py-2 px-2">R</th>
+                      <th class="text-right font-medium py-2 px-2">W</th>
+                      <th class="text-right font-medium py-2 px-4">Econ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${bowlers.length ? bowlers.map(bw => `
+                      <tr class="border-b border-[var(--border)] last:border-b-0 ${bw.id === inn.currentBowlerId ? 'soft-surface' : ''}">
+                        <td class="py-2.5 px-4 min-w-[130px]">
+                          <button type="button" data-edit-bowler="${bw.id}" class="font-semibold hover:underline text-left">${esc(bw.name)}${bw.id === inn.currentBowlerId ? ' *' : ''}</button>
+                        </td>
+                        <td class="text-right py-2.5 px-2 tabular">${formatOvers(bw.legalBalls)}</td>
+                        <td class="text-right py-2.5 px-2 tabular text-[var(--muted-foreground)]">${bw.maidens}</td>
+                        <td class="text-right py-2.5 px-2 tabular">${bw.runs}</td>
+                        <td class="text-right py-2.5 px-2 font-bold tabular">${bw.wickets}</td>
+                        <td class="text-right py-2.5 px-4 tabular text-[var(--muted-foreground)]">${calcRR(bw.runs, bw.legalBalls)}</td>
+                      </tr>
+                    `).join('') : `<tr><td colspan="6" class="py-5 text-center text-[var(--muted-foreground)]">No bowlers yet</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderOversTab(match) {
+        const idx = state.scorecardInnIdx !== null && match.innings[state.scorecardInnIdx]
+          ? state.scorecardInnIdx
+          : match.currentInningsIndex;
+        const inn = match.innings[idx];
+        const allOvers = [...inn.overs];
+        if (inn.currentOverBalls.length) {
+          const bowler = inn.bowlers[inn.currentBowlerId];
+          allOvers.push({
+            overNum: inn.overs.length + 1,
+            bowlerName: bowler ? bowler.name : 'Current',
+            runs: inn.currentOverBalls.reduce((s, b) => s + b.runs, 0),
+            wickets: inn.currentOverBalls.filter(b => b.isWicket).length,
+            inProgress: true,
+            balls: inn.currentOverBalls
+          });
+        }
+
+        // Manhattan SVG bar chart
+        let chartHtml = '';
+        if (allOvers.length > 0) {
+          const maxR = Math.max(6, ...allOvers.map(o => o.runs));
+          const barW = Math.max(18, Math.min(34, Math.floor(320 / allOvers.length)));
+          const gap = 8;
+          const svgW = Math.max(260, allOvers.length * (barW + gap) + 28);
+          const svgH = 128;
+          const baseY = 98;
+          const maxH = 72;
+
+          chartHtml = `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Runs per Over</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Peak: ${Math.max(...allOvers.map(o => o.runs))}</span>
+              </div>
+              <div class="overflow-x-auto">
+                <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Runs per over bar chart">
+                  <line x1="8" y1="${baseY}" x2="${svgW - 8}" y2="${baseY}" stroke="var(--border)" stroke-width="1"></line>
+                  ${allOvers.map((o, i) => {
+                    const x = 14 + i * (barW + gap);
+                    const h = Math.max(2, Math.round((o.runs / maxR) * maxH));
+                    const y = baseY - h;
+                    const fill = o.wickets > 0 ? 'var(--error)' : o.inProgress ? 'var(--primary)' : 'var(--chart-1)';
+                    return `
+                      <g>
+                        <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="${o.inProgress ? '0.85' : '1'}"></rect>
+                        <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${o.runs}</text>
+                        <text x="${x + barW / 2}" y="${baseY + 16}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${o.overNum}</text>
+                      </g>
+                    `;
+                  }).join('')}
+                </svg>
+              </div>
+            </section>
+          `;
+        }
+
+        const ballClass = (ball) => {
+          if (ball.isWicket) return 'ball-wicket';
+          if (ball.extraType) return 'ball-extra';
+          if (ball.runs === 6) return 'ball-six';
+          if (ball.runs === 4) return 'ball-four';
+          if (ball.runs === 0) return 'ball-dot';
+          return 'ball-run';
+        };
+
+        return `
+          <div class="fade-in space-y-3">
+            ${match.innings.length > 1 ? `
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                ${match.innings.map((item, i) => `
+                  <button type="button" data-sc-inn="${i}" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border ${i === idx ? 'soft-badge-primary' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+                    ${esc(teamShort(match, item.battingTeam))} ${item.runs}/${item.wickets}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${chartHtml}
+
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] overflow-hidden">
+              ${allOvers.length ? [...allOvers].reverse().map(o => `
+                <div class="p-3.5 space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <span class="font-bold">Over ${o.overNum}</span>
+                      <span class="text-[var(--muted-foreground)]"> · ${esc(o.bowlerName)}</span>
+                      ${o.inProgress ? `<span class="ml-1.5 px-1.5 py-0.5 rounded soft-badge-primary font-medium">Live</span>` : ''}
+                      ${o.maiden ? `<span class="ml-1.5 px-1.5 py-0.5 rounded soft-badge-success font-medium">Maiden</span>` : ''}
+                    </div>
+                    <span class="font-bold tabular">${o.runs} run${o.runs === 1 ? '' : 's'}${o.wickets ? ` · ${o.wickets} wkt` : ''}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${o.balls.map(b => `<span class="inline-flex items-center justify-center min-w-[28px] h-7 px-1.5 rounded-full text-xs font-bold tabular ${ballClass(b)}">${esc(b.label)}</span>`).join('')}
+                  </div>
+                </div>
+              `).join('') : `<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">No overs bowled yet.</div>`}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderInningsBreakView(match) {
+        const prev = currentInnings(match);
+        const isTest = match.config.format === 'TEST';
+        const showFollowOn = isTest && prev.number === 2 && (teamTotalRuns(match, prev.bowlingTeam) > teamTotalRuns(match, prev.battingTeam));
+        const leadDiff = isTest ? teamTotalRuns(match, prev.bowlingTeam) - teamTotalRuns(match, prev.battingTeam) : 0;
+
+        let nextDesc = '';
+        if (!isTest) {
+          nextDesc = `${esc(teamName(match, prev.bowlingTeam))} need <strong>${prev.runs + 1}</strong> runs${match.config.totalOvers ? ` in ${match.config.totalOvers} overs` : ''} to win.`;
+        } else if (prev.number === 1) {
+          nextDesc = `${esc(teamName(match, prev.bowlingTeam))} up next for the 2nd innings.`;
+        } else if (prev.number === 2) {
+          nextDesc = leadDiff > 0
+            ? `${esc(teamName(match, prev.bowlingTeam))} lead by ${leadDiff} runs.`
+            : leadDiff < 0
+            ? `${esc(teamName(match, prev.battingTeam))} lead by ${Math.abs(leadDiff)} runs.`
+            : `Scores are tied after the 1st innings!`;
+        } else if (prev.number === 3) {
+          const t = (teamTotalRuns(match, prev.battingTeam) - teamTotalRuns(match, prev.bowlingTeam)) + 1;
+          nextDesc = `${esc(teamName(match, prev.bowlingTeam))} need <strong>${t}</strong> runs in the 4th innings to win.`;
+        }
+
+        return `
+          <main class="fade-in max-w-lg mx-auto py-4 space-y-4">
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 text-center space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold soft-badge-primary">Innings Break</span>
+              <div>
+                <h2 class="text-base font-semibold text-[var(--muted-foreground)]">${esc(teamName(match, prev.battingTeam))}</h2>
+                <div class="text-4xl font-extrabold tabular mt-1">${prev.runs}/${prev.wickets}${prev.declared ? 'd' : ''}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-1 tabular">${formatOvers(prev.legalBalls)} overs · RR ${calcRR(prev.runs, prev.legalBalls)}</div>
+              </div>
+              <p class="text-sm text-[var(--foreground)]">${nextDesc}</p>
+
+              <div class="space-y-2 pt-2">
+                <button id="btn-next-innings" type="button" class="btn-tap w-full py-3 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm hover:opacity-95">
+                  Start ${['1st', '2nd', '3rd', '4th'][prev.number] || ''} Innings →
+                </button>
+                ${showFollowOn ? `
+                  <button id="btn-follow-on" type="button" class="btn-tap w-full py-2.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">
+                    Enforce Follow-On (${esc(teamShort(match, prev.battingTeam))} bat again${leadDiff >= 200 ? ' · Lead ≥ 200' : ''})
+                  </button>
+                ` : ''}
+                <div class="flex gap-2">
+                  <button id="btn-undo-break" type="button" class="btn-tap flex-1 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium">↩ Undo Last Ball</button>
+                  <button id="btn-share-break" type="button" class="btn-tap flex-1 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium">Copy Summary</button>
+                </div>
+              </div>
+            </section>
+          </main>
+        `;
+      }
+
+      function renderCompletedView(match) {
+        const { bestBat, bestBowl } = getTopPerformers(match);
+        return `
+          <main class="fade-in space-y-4 py-1">
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 text-center space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold soft-badge-success">Match Complete</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${esc(match.resultText || 'Match Finished')}</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-md mx-auto">
+                ${match.innings.map(inn => `
+                  <div class="rounded-xl p-3 soft-surface border border-[var(--border)]">
+                    <div class="text-xs font-medium text-[var(--muted-foreground)]">${esc(teamName(match, inn.battingTeam))}</div>
+                    <div class="text-2xl font-extrabold tabular mt-0.5">${inn.runs}/${inn.wickets}${inn.declared ? 'd' : ''}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular">${formatOvers(inn.legalBalls)} ov</div>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${(bestBat || bestBowl) ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-left max-w-md mx-auto">
+                  ${bestBat ? `
+                    <div class="rounded-xl p-3 border border-[var(--border)] bg-[var(--background)]">
+                      <div class="text-xs text-[var(--muted-foreground)]">Top Batter</div>
+                      <div class="text-sm font-bold truncate mt-0.5">${esc(bestBat.name)} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${esc(bestBat.team)})</span></div>
+                      <div class="text-xs tabular font-semibold">${bestBat.runs} runs (${bestBat.balls} balls)</div>
+                    </div>
+                  ` : ''}
+                  ${bestBowl && bestBowl.legalBalls > 0 ? `
+                    <div class="rounded-xl p-3 border border-[var(--border)] bg-[var(--background)]">
+                      <div class="text-xs text-[var(--muted-foreground)]">Top Bowler</div>
+                      <div class="text-sm font-bold truncate mt-0.5">${esc(bestBowl.name)} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${esc(bestBowl.team)})</span></div>
+                      <div class="text-xs tabular font-semibold">${bestBowl.wickets}/${bestBowl.runs} (${formatOvers(bestBowl.legalBalls)} ov)</div>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+
+              <div class="flex flex-wrap gap-2 justify-center pt-1">
+                <button id="btn-new-rematch" type="button" class="btn-tap px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">New Match</button>
+                <button id="btn-share-complete" type="button" class="btn-tap px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">Share Result</button>
+                <button id="btn-undo-complete" type="button" class="btn-tap px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">↩ Undo</button>
+              </div>
+            </section>
+
+            ${renderScorecardTab(match)}
+          </main>
+        `;
+      }
+
+      // Modal Renderer
+      function renderModal() {
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+        if (!modalState) {
+          root.innerHTML = '';
+          return;
+        }
+
+        let content = '';
+        const match = state.match;
+        const inn = currentInnings(match);
+
+        if (modalState.type === 'wicket' && inn) {
+          const isFreeHit = !!inn.freeHit;
+          const isRunOut = modalState.dismissalType === 'runout';
+          const isRetired = modalState.dismissalType === 'retired';
+          const needsFielder = ['caught', 'runout', 'stumped'].includes(modalState.dismissalType);
+          const remainingWkts = maxWickets(match) - inn.wickets - (isRetired ? 0 : 1);
+          const willAllOut = !isRetired && remainingWkts <= 0;
+          const suggestions = getUnusedRoster(match, inn);
+
+          content = `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">${isFreeHit ? 'Free Hit — Dismissal' : 'Wicket Fall'}</h3>
+                <button type="button" data-modal-close class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-2 py-1">Close</button>
+              </div>
+
+              ${isFreeHit ? `<div class="text-xs p-2 rounded-lg soft-badge-warning">Free Hit active: only Run Out or Retired Hurt applies.</div>` : ''}
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">How out?</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${DISMISSAL_TYPES.map(dt => {
+                    const disabled = isFreeHit && dt.id !== 'runout' && dt.id !== 'retired';
+                    const active = modalState.dismissalType === dt.id;
+                    return `<button type="button" data-wkt-type="${dt.id}" ${disabled ? 'disabled' : ''} class="btn-tap px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${active ? 'soft-badge-error' : 'bg-[var(--background)] border-[var(--border)]'} ${disabled ? 'opacity-35 cursor-not-allowed' : ''}">${dt.label}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${(isRunOut || isRetired) ? `
+                <div class="space-y-1.5">
+                  <div class="text-xs font-medium text-[var(--muted-foreground)]">Which batter?</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${[inn.strikerId, inn.nonStrikerId].filter(Boolean).map(bid => {
+                      const b = inn.batters[bid];
+                      const active = modalState.outBatterId === bid;
+                      return `<button type="button" data-wkt-batter="${bid}" class="btn-tap truncate px-3 py-2 rounded-xl text-xs font-semibold border ${active ? 'soft-badge-primary' : 'bg-[var(--background)] border-[var(--border)]'}">${esc(b.name)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${isRunOut ? `
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="space-y-1">
+                    <div class="text-xs font-medium text-[var(--muted-foreground)]">Runs completed</div>
+                    <div class="flex gap-1">
+                      ${[0, 1, 2, 3].map(r => `<button type="button" data-wkt-runs="${r}" class="btn-tap flex-1 py-1.5 rounded-lg text-xs font-bold border ${modalState.runsCompleted === r ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)]'}">${r}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="text-xs font-medium text-[var(--muted-foreground)]">Delivery type</div>
+                    <select id="sel-wkt-ballkind" class="input-ctrl" style="padding:0.35rem 0.5rem; font-size:12px">
+                      <option value="legal" ${modalState.ballKind === 'legal' ? 'selected' : ''}>Legal Ball</option>
+                      <option value="wd" ${modalState.ballKind === 'wd' ? 'selected' : ''}>Wide Ball</option>
+                      <option value="nb" ${modalState.ballKind === 'nb' ? 'selected' : ''}>No Ball</option>
+                    </select>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${needsFielder ? `
+                <div class="space-y-1">
+                  <label for="inp-wkt-fielder" class="text-xs font-medium text-[var(--muted-foreground)]">${modalState.dismissalType === 'stumped' ? 'Wicket-keeper' : 'Fielder'} name (optional)</label>
+                  <input id="inp-wkt-fielder" type="text" class="input-ctrl" placeholder="e.g. R. Jadeja" value="${esc(modalState.fielderName)}" maxlength="28" />
+                </div>
+              ` : ''}
+
+              ${!willAllOut ? `
+                <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+                  <label for="inp-next-batter" class="text-xs font-medium text-[var(--foreground)]">New Batter coming in</label>
+                  <input id="inp-next-batter" type="text" class="input-ctrl" placeholder="Enter next batter name" value="${esc(modalState.nextBatterName)}" maxlength="28" autofocus />
+                  ${suggestions.length ? `
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      ${suggestions.map(n => `<button type="button" data-pick-nextbat="${esc(n)}" class="btn-tap px-2 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">${esc(n)}</button>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              ` : `
+                <div class="p-2.5 rounded-xl soft-badge-warning text-xs font-medium">
+                  This is the final wicket — ${esc(teamName(match, inn.battingTeam))} will be all out.
+                </div>
+              `}
+
+              <div class="flex gap-2 pt-1">
+                <button type="button" data-modal-close class="btn-tap px-4 py-2.5 rounded-xl border border-[var(--border)] text-xs font-semibold">Cancel</button>
+                <button id="btn-confirm-wicket" type="button" class="btn-tap flex-1 py-2.5 rounded-xl font-bold text-xs" style="background:var(--error);color:var(--background)">
+                  ${willAllOut ? 'Record Final Wicket' : 'Confirm Wicket'}
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (modalState.type === 'next_bowler' && inn) {
+          const prevBowlers = getUnusedBowlerSuggestions(inn);
+          const rosterBowlers = (match.roster[inn.bowlingTeam] || []).filter(n => {
+            const lastB = inn.bowlers[inn.lastBowlerId];
+            return !lastB || lastB.name.toLowerCase() !== n.toLowerCase();
+          });
+          const merged = Array.from(new Set([...prevBowlers, ...rosterBowlers]));
+          const lastName = inn.bowlers[inn.lastBowlerId]?.name;
+
+          content = `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Select Next Bowler</h3>
+                <button type="button" data-modal-close class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-2 py-1">Later</button>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Over ${Math.floor(inn.legalBalls / 6)} complete.${lastName ? ` Previous bowler: <strong>${esc(lastName)}</strong>.` : ''}
+              </p>
+              <div class="space-y-1">
+                <label for="inp-next-bowler" class="text-xs font-medium">Bowler name</label>
+                <input id="inp-next-bowler" type="text" class="input-ctrl" placeholder="Enter bowler name" value="${esc(modalState.name)}" maxlength="28" autofocus />
+              </div>
+              ${merged.length ? `
+                <div class="space-y-1.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">Quick pick:</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${merged.map(n => {
+                      const bwObj = Object.values(inn.bowlers).find(x => x.name.toLowerCase() === n.toLowerCase());
+                      const stat = bwObj ? ` (${formatOvers(bwObj.legalBalls)}-${bwObj.runs}-${bwObj.wickets})` : '';
+                      return `<button type="button" data-pick-bowler="${esc(n)}" class="btn-tap px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium tabular">${esc(n)}${stat}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              <button id="btn-confirm-bowler" type="button" class="btn-tap w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm">Set Bowler</button>
+            </div>
+          `;
+        } else if (modalState.type === 'edit_name') {
+          content = `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Edit ${modalState.kind === 'batter' ? 'Batter' : 'Bowler'} Name</h3>
+                <button type="button" data-modal-close class="text-xs text-[var(--muted-foreground)] px-2 py-1">Cancel</button>
+              </div>
+              <input id="inp-edit-name" type="text" class="input-ctrl" value="${esc(modalState.name)}" maxlength="28" autofocus />
+              <div class="flex gap-2">
+                <button type="button" data-modal-close class="btn-tap px-4 py-2.5 rounded-xl border border-[var(--border)] text-xs font-semibold">Cancel</button>
+                <button id="btn-save-name" type="button" class="btn-tap flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs">Save Name</button>
+              </div>
+            </div>
+          `;
+        } else if (modalState.type === 'share' && match) {
+          const text = generateSummaryText(match);
+          content = `
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Share Scorecard</h3>
+                <button type="button" data-modal-close class="text-xs text-[var(--muted-foreground)] px-2 py-1">Close</button>
+              </div>
+              <textarea id="txt-share-summary" readonly rows="9" class="input-ctrl font-mono text-xs leading-relaxed">${esc(text)}</textarea>
+              <div class="flex gap-2">
+                <button id="btn-copy-summary" type="button" class="btn-tap flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs">Share Summary</button>
+                <button id="btn-download-json" type="button" class="btn-tap px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">Export JSON</button>
+              </div>
+            </div>
+          `;
+        } else if (modalState.type === 'history') {
+          content = `
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Saved Matches</h3>
+                <button type="button" data-modal-close class="text-xs text-[var(--muted-foreground)] px-2 py-1">Close</button>
+              </div>
+              ${historyList.length ? `
+                <div class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
+                  ${historyList.map(h => `
+                    <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold truncate">${esc(h.config.teamA)} vs ${esc(h.config.teamB)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${esc(h.config.format)}${h.config.totalOvers ? ` ${h.config.totalOvers}ov` : ''} · ${esc(h.config.ballType)}</div>
+                        <div class="text-xs text-[var(--success)] font-medium truncate mt-0.5">${esc(h.resultText || 'Completed')}</div>
+                      </div>
+                      <button type="button" data-load-history="${h.id}" class="btn-tap px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold shrink-0">Open</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">Completed matches appear here automatically.</div>`}
+            </div>
+          `;
+        } else if (modalState.type === 'options' && match) {
+          content = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Match Menu</h3>
+                <button type="button" data-modal-close class="text-xs text-[var(--muted-foreground)] px-2 py-1">Close</button>
+              </div>
+              <div class="space-y-2">
+                ${match.config.format !== 'TEST' && match.status === 'live' ? `
+                  <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+                    <div class="text-xs font-semibold">Adjust Total Overs</div>
+                    <div class="flex items-center gap-2">
+                      <input id="inp-adjust-overs" type="number" min="1" max="200" class="input-ctrl tabular" value="${match.config.totalOvers || 20}" style="width:90px; padding:0.4rem 0.6rem" />
+                      <button id="btn-apply-overs" type="button" class="btn-tap px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Update</button>
+                    </div>
+                  </div>
+                ` : ''}
+                ${match.config.format === 'TEST' && match.status === 'live' ? `
+                  <button id="btn-test-draw" type="button" class="btn-tap w-full text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">Conclude Match as Draw</button>
+                ` : ''}
+                <button id="btn-menu-history" type="button" class="btn-tap w-full text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold">View Saved Matches (${historyList.length})</button>
+                <button id="btn-menu-new" type="button" class="btn-tap w-full text-left px-3.5 py-2.5 rounded-xl soft-badge-error text-xs font-bold">Start New Match (Reset Current)</button>
+              </div>
+            </div>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="fixed inset-0 z-40 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" id="modal-overlay">
+            <div class="fade-in w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 shadow-xl max-h-[90vh] overflow-y-auto">
+              ${content}
+            </div>
+          </div>
+        `;
+
+        // Bind modal events
+        root.querySelectorAll('[data-modal-close]').forEach(el => el.addEventListener('click', closeModal));
+        const overlay = document.getElementById('modal-overlay');
+        if (overlay) {
+          overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal();
+          });
+        }
+
+        if (modalState.type === 'wicket') {
+          root.querySelectorAll('[data-wkt-type]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              modalState.dismissalType = btn.dataset.wktType;
+              if (modalState.dismissalType !== 'runout') modalState.runsCompleted = 0;
+              renderModal();
+            });
+          });
+          root.querySelectorAll('[data-wkt-batter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              modalState.outBatterId = btn.dataset.wktBatter;
+              renderModal();
+            });
+          });
+          root.querySelectorAll('[data-wkt-runs]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              modalState.runsCompleted = Number(btn.dataset.wktRuns);
+              renderModal();
+            });
+          });
+          const selBK = document.getElementById('sel-wkt-ballkind');
+          if (selBK) selBK.addEventListener('change', () => { modalState.ballKind = selBK.value; });
+          const fldInp = document.getElementById('inp-wkt-fielder');
+          if (fldInp) fldInp.addEventListener('input', () => { modalState.fielderName = fldInp.value; });
+          const nbInp = document.getElementById('inp-next-batter');
+          if (nbInp) nbInp.addEventListener('input', () => { modalState.nextBatterName = nbInp.value; });
+          root.querySelectorAll('[data-pick-nextbat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              modalState.nextBatterName = btn.dataset.pickNextbat;
+              const inp = document.getElementById('inp-next-batter');
+              if (inp) inp.value = modalState.nextBatterName;
+            });
+          });
+          const confirmBtn = document.getElementById('btn-confirm-wicket');
+          if (confirmBtn) {
+            confirmBtn.addEventListener('click', () => {
+              recordWicket({
+                dismissalType: modalState.dismissalType,
+                outBatterId: modalState.outBatterId || inn.strikerId,
+                fielderName: modalState.fielderName,
+                nextBatterName: modalState.nextBatterName,
+                runsCompleted: modalState.runsCompleted,
+                ballKind: modalState.dismissalType === 'runout' ? modalState.ballKind : 'legal'
+              });
+            });
+          }
+        } else if (modalState.type === 'next_bowler') {
+          const inp = document.getElementById('inp-next-bowler');
+          if (inp) {
+            inp.addEventListener('input', () => { modalState.name = inp.value; });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') document.getElementById('btn-confirm-bowler')?.click();
+            });
+          }
+          root.querySelectorAll('[data-pick-bowler]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const name = btn.dataset.pickBowler;
+              pushUndo();
+              inn.currentBowlerId = getOrAddBowler(match, inn, name);
+              closeModal();
+              saveState();
+              render();
+            });
+          });
+          document.getElementById('btn-confirm-bowler')?.addEventListener('click', () => {
+            const name = (inp?.value || modalState.name || '').trim();
+            if (!name) {
+              showToast('Enter a bowler name', 'warning');
+              return;
+            }
+            pushUndo();
+            inn.currentBowlerId = getOrAddBowler(match, inn, name);
+            closeModal();
+            saveState();
+            render();
+          });
+        } else if (modalState.type === 'edit_name') {
+          const inp = document.getElementById('inp-edit-name');
+          if (inp) {
+            inp.focus();
+            inp.select();
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') document.getElementById('btn-save-name')?.click();
+            });
+          }
+          document.getElementById('btn-save-name')?.addEventListener('click', () => {
+            const newName = (inp?.value || '').trim();
+            if (!newName) return;
+            pushUndo();
+            if (modalState.kind === 'batter' && inn.batters[modalState.id]) {
+              inn.batters[modalState.id].name = newName;
+              addOrGetRosterName(match, inn.battingTeam, newName);
+            } else if (modalState.kind === 'bowler' && inn.bowlers[modalState.id]) {
+              inn.bowlers[modalState.id].name = newName;
+              addOrGetRosterName(match, inn.bowlingTeam, newName);
+            }
+            closeModal();
+            saveState();
+            render();
+            showToast('Name updated');
+          });
+        } else if (modalState.type === 'share') {
+          document.getElementById('btn-copy-summary')?.addEventListener('click', async () => {
+            const text = generateSummaryText(match);
+            if (window.AndroidBridge && window.AndroidBridge.shareText) {
+              window.AndroidBridge.shareText(text);
+              return;
+            }
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast('Scorecard copied!', 'success');
+            } catch {
+              const ta = document.getElementById('txt-share-summary');
+              if (ta) { ta.select(); document.execCommand('copy'); }
+              showToast('Scorecard copied!', 'success');
+            }
+          });
+          document.getElementById('btn-download-json')?.addEventListener('click', () => {
+            const json = JSON.stringify(match, null, 2);
+            const filename = `${match.config.shortA}-vs-${match.config.shortB}.json`.toLowerCase();
+            if (window.AndroidBridge && window.AndroidBridge.shareJson) {
+              window.AndroidBridge.shareJson(filename, json);
+              return;
+            }
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSON exported');
+          });
+        } else if (modalState.type === 'history') {
+          root.querySelectorAll('[data-load-history]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const item = historyList.find(h => h.id === btn.dataset.loadHistory);
+              if (item && item.snapshot) {
+                state.match = clone(item.snapshot);
+                state.undoStack = [];
+                state.scorecardInnIdx = 0;
+                closeModal();
+                saveState();
+                render();
+              }
+            });
+          });
+        } else if (modalState.type === 'options') {
+          document.getElementById('btn-apply-overs')?.addEventListener('click', () => {
+            const val = parseInt(document.getElementById('inp-adjust-overs')?.value, 10);
+            if (isNaN(val) || val < 1 || val > 200) {
+              showToast('Enter valid overs (1–200)', 'warning');
+              return;
+            }
+            pushUndo();
+            match.config.totalOvers = val;
+            match.innings.forEach(i => { i.maxOvers = val; });
+            closeModal();
+            saveState();
+            render();
+            showToast(`Overs updated to ${val}`);
+          });
+          document.getElementById('btn-test-draw')?.addEventListener('click', concludeTestDraw);
+          document.getElementById('btn-menu-history')?.addEventListener('click', openHistoryModal);
+          document.getElementById('btn-menu-new')?.addEventListener('click', () => {
+            state.match = null;
+            state.undoStack = [];
+            state.extraMode = null;
+            closeModal();
+            saveState();
+            render();
+          });
+        }
+      }
+
+      // Event Bindings
+      function bindSetupEvents() {
+        const d = state.draftSetup;
+        document.getElementById('btn-open-history')?.addEventListener('click', openHistoryModal);
+
+        const tA = document.getElementById('inp-teamA');
+        const sA = document.getElementById('inp-shortA');
+        const tB = document.getElementById('inp-teamB');
+        const sB = document.getElementById('inp-shortB');
+
+        if (tA) tA.addEventListener('input', () => {
+          d.teamA = tA.value;
+          if (!sA.dataset.manual) { d.shortA = autoShort(tA.value); sA.value = d.shortA; }
+          saveState();
+        });
+        if (sA) sA.addEventListener('input', () => { sA.dataset.manual = '1'; d.shortA = sA.value.toUpperCase(); saveState(); });
+        if (tB) tB.addEventListener('input', () => {
+          d.teamB = tB.value;
+          if (!sB.dataset.manual) { d.shortB = autoShort(tB.value); sB.value = d.shortB; }
+          saveState();
+        });
+        if (sB) sB.addEventListener('input', () => { sB.dataset.manual = '1'; d.shortB = sB.value.toUpperCase(); saveState(); });
+
+        document.querySelectorAll('[data-format]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const fmt = btn.dataset.format;
+            d.format = fmt;
+            const info = FORMAT_DEFAULTS[fmt];
+            d.unlimitedOvers = info.unlimited;
+            d.freeHitEnabled = info.freeHit;
+            if (!info.unlimited && info.overs) d.totalOvers = info.overs;
+            else if (info.unlimited) d.totalOvers = d.totalOvers || 90;
+            saveState();
+            render();
+          });
+        });
+
+        const chkUnlim = document.getElementById('chk-unlimited');
+        if (chkUnlim) chkUnlim.addEventListener('change', () => {
+          d.unlimitedOvers = chkUnlim.checked;
+          if (!d.unlimitedOvers && !d.totalOvers) d.totalOvers = 90;
+          saveState();
+          render();
+        });
+
+        const inpOvers = document.getElementById('inp-overs');
+        if (inpOvers) inpOvers.addEventListener('input', () => {
+          const v = parseInt(inpOvers.value, 10);
+          if (!isNaN(v)) d.totalOvers = v;
+          saveState();
+          // Update ball count inline without full rerender to keep input focus
+          const cnt = document.getElementById('overs-balls-count');
+          if (cnt && !isNaN(v) && v >= 0) cnt.textContent = `${v * 6} legal balls per innings`;
+        });
+        document.getElementById('btn-overs-dec')?.addEventListener('click', () => {
+          d.totalOvers = Math.max(1, (parseInt(d.totalOvers, 10) || 20) - 1);
+          saveState(); render();
+        });
+        document.getElementById('btn-overs-inc')?.addEventListener('click', () => {
+          d.totalOvers = Math.min(200, (parseInt(d.totalOvers, 10) || 20) + 1);
+          saveState(); render();
+        });
+        document.querySelectorAll('[data-ov-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            d.totalOvers = Number(btn.dataset.ovPreset);
+            saveState(); render();
+          });
+        });
+
+        const inpPl = document.getElementById('inp-players');
+        if (inpPl) inpPl.addEventListener('change', () => {
+          d.playersPerSide = Math.max(2, Math.min(11, parseInt(inpPl.value, 10) || 11));
+          saveState(); render();
+        });
+        document.getElementById('btn-pl-dec')?.addEventListener('click', () => {
+          d.playersPerSide = Math.max(2, (parseInt(d.playersPerSide, 10) || 11) - 1);
+          saveState(); render();
+        });
+        document.getElementById('btn-pl-inc')?.addEventListener('click', () => {
+          d.playersPerSide = Math.min(11, (parseInt(d.playersPerSide, 10) || 11) + 1);
+          saveState(); render();
+        });
+
+        const chkFH = document.getElementById('chk-freehit');
+        if (chkFH) chkFH.addEventListener('change', () => { d.freeHitEnabled = chkFH.checked; saveState(); });
+
+        document.querySelectorAll('[data-ball]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            d.ballType = btn.dataset.ball;
+            d.ballVariant = d.ballType === 'leather' ? 'Red' : 'Hard';
+            saveState(); render();
+          });
+        });
+        document.querySelectorAll('[data-ball-var]').forEach(btn => {
+          btn.addEventListener('click', () => { d.ballVariant = btn.dataset.ballVar; saveState(); render(); });
+        });
+
+        document.querySelectorAll('[data-toss-win]').forEach(btn => {
+          btn.addEventListener('click', () => { d.tossWinner = btn.dataset.tossWin; saveState(); render(); });
+        });
+        document.querySelectorAll('[data-toss-dec]').forEach(btn => {
+          btn.addEventListener('click', () => { d.tossDecision = btn.dataset.tossDec; saveState(); render(); });
+        });
+
+        document.getElementById('btn-start-match')?.addEventListener('click', startNewMatchFromDraft);
+      }
+
+      function bindMatchHeaderEvents() {
+        document.getElementById('btn-share-open')?.addEventListener('click', openShareModal);
+        document.getElementById('btn-options-open')?.addEventListener('click', openMatchOptionsModal);
+      }
+
+      function bindOpenersEvents() {
+        const sInp = document.getElementById('inp-striker');
+        const nsInp = document.getElementById('inp-nonstriker');
+        const bInp = document.getElementById('inp-bowler');
+
+        document.querySelectorAll('[data-quick-bat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.quickBat;
+            if (sInp && !sInp.value.trim()) sInp.value = name;
+            else if (nsInp && !nsInp.value.trim()) nsInp.value = name;
+          });
+        });
+
+        document.getElementById('btn-back-setup')?.addEventListener('click', () => {
+          state.match = null;
+          state.undoStack = [];
+          saveState();
+          render();
+        });
+
+        document.getElementById('btn-confirm-openers')?.addEventListener('click', () => {
+          confirmOpeners(sInp?.value, nsInp?.value, bInp?.value);
+        });
+      }
+
+      function bindLiveEvents() {
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeTab = btn.dataset.tab;
+            if (state.activeTab === 'scorecard' || state.activeTab === 'overs') {
+              state.scorecardInnIdx = state.match.currentInningsIndex;
+            }
+            saveState();
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-sc-inn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.scorecardInnIdx = Number(btn.dataset.scInn);
+            render();
+          });
+        });
+
+        document.getElementById('btn-undo-top')?.addEventListener('click', performUndo);
+
+        document.querySelectorAll('[data-edit-batter]').forEach(btn => {
+          btn.addEventListener('click', () => openEditNameModal('batter', btn.dataset.editBatter));
+        });
+        document.querySelectorAll('[data-edit-bowler]').forEach(btn => {
+          btn.addEventListener('click', () => openEditNameModal('bowler', btn.dataset.editBowler));
+        });
+
+        document.getElementById('btn-pick-bowler-inline')?.addEventListener('click', openNextBowlerModal);
+        document.getElementById('btn-change-bowler')?.addEventListener('click', openNextBowlerModal);
+
+        document.querySelectorAll('[data-run]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const runs = Number(btn.dataset.run);
+            recordBall({ batRuns: runs });
+          });
+        });
+
+        document.getElementById('btn-wicket')?.addEventListener('click', openWicketModal);
+
+        document.querySelectorAll('[data-extra]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.extra;
+            state.extraMode = state.extraMode === mode ? null : mode;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-extra-cancel]').forEach(btn => {
+          btn.addEventListener('click', () => { state.extraMode = null; render(); });
+        });
+
+        document.querySelectorAll('[data-rec-wd]').forEach(btn => {
+          btn.addEventListener('click', () => recordBall({ extraType: 'wd', extraRuns: Number(btn.dataset.recWd) }));
+        });
+        document.querySelectorAll('[data-rec-nb]').forEach(btn => {
+          btn.addEventListener('click', () => recordBall({ extraType: 'nb', batRuns: Number(btn.dataset.recNb) }));
+        });
+        document.querySelectorAll('[data-rec-bye]').forEach(btn => {
+          btn.addEventListener('click', () => recordBall({ extraType: btn.dataset.byeKind, extraRuns: Number(btn.dataset.recBye) }));
+        });
+
+        document.getElementById('btn-swap-strike')?.addEventListener('click', swapStrike);
+        document.getElementById('btn-declare-inn')?.addEventListener('click', () => manualEndInnings(true));
+        document.getElementById('btn-end-inn')?.addEventListener('click', () => manualEndInnings(false));
+      }
+
+      function bindInningsBreakEvents() {
+        document.getElementById('btn-next-innings')?.addEventListener('click', () => startNextInnings(false));
+        document.getElementById('btn-follow-on')?.addEventListener('click', () => startNextInnings(true));
+        document.getElementById('btn-undo-break')?.addEventListener('click', performUndo);
+        document.getElementById('btn-share-break')?.addEventListener('click', openShareModal);
+      }
+
+      function bindCompletedEvents() {
+        document.getElementById('btn-new-rematch')?.addEventListener('click', () => {
+          state.match = null;
+          state.undoStack = [];
+          state.extraMode = null;
+          saveState();
+          render();
+        });
+        document.getElementById('btn-share-complete')?.addEventListener('click', openShareModal);
+        document.getElementById('btn-undo-complete')?.addEventListener('click', performUndo);
+        document.querySelectorAll('[data-sc-inn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.scorecardInnIdx = Number(btn.dataset.scInn);
+            render();
+          });
+        });
+        document.querySelectorAll('[data-edit-batter]').forEach(btn => {
+          btn.addEventListener('click', () => openEditNameModal('batter', btn.dataset.editBatter));
+        });
+        document.querySelectorAll('[data-edit-bowler]').forEach(btn => {
+          btn.addEventListener('click', () => openEditNameModal('bowler', btn.dataset.editBowler));
+        });
+      }
+
+      // Android hardware back handler
+      window.__handleAndroidBack = () => {
+        if (modalState) { closeModal(); return true; }
+        if (state.extraMode) { state.extraMode = null; render(); return true; }
+        if (state.match && state.match.status === 'live' && state.activeTab !== 'live') {
+          state.activeTab = 'live'; saveState(); render(); return true;
+        }
+        return false;
+      };
+
+      // Initialize
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
